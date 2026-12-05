@@ -1,45 +1,52 @@
-# AlpineService Portal – Infrastructure as Code
-# Start:  docker compose up -d --build --wait
-# Prüfen: docker compose config -q
+# AlpineService Portal
+# Starten: docker compose up -d --build --wait
+# Konfiguration prüfen: docker compose config -q
+
 name: alpineservice
 
 services:
-  # Einziger Einstiegspunkt: NGINX liefert die Webseite aus und leitet /api/ an die API weiter
+  # NGINX-Webserver mit Weiterleitung zur API
   web:
     build: ./web
-    image: localhost:5000/alpineservice-web:1.0.0    # eigenes versioniertes Image (lokale Registry)
+    image: localhost:5000/alpineservice-web:1.0.0
     ports:
-      - "127.0.0.1:8080:8080"                        # nur lokal in der VM erreichbar, einziger Host-Port
-    networks: [frontend]                             # kein Zugang zum Datennetz
+      - "127.0.0.1:8080:8080" # Nur lokal in der VM erreichbar
+    networks: [frontend]
     depends_on:
       api:
-        condition: service_healthy                   # startet erst, wenn die API gesund ist
+        condition: service_healthy # Wartet auf die API
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
       interval: 15s
       timeout: 3s
       retries: 3
       start_period: 10s
-    read_only: true                                  # Dateisystem schreibgeschützt
-    tmpfs: [/tmp]                                    # nur /tmp beschreibbar (pid, Cache)
-    cap_drop: [ALL]                                  # keine Linux-Capabilities
-    security_opt: ["no-new-privileges:true"]         # keine Rechteausweitung
-    cpus: 0.25                                       # Begründung: docs/betrieb-monitoring.md
+
+    # Sicherheitseinstellungen
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+    # Ressourcen begrenzen
+    cpus: 0.25
     mem_limit: 64m
     pids_limit: 100
     restart: unless-stopped
 
-  # JSON-Schnittstelle /api/..., verbindet Anwendungs- und Datennetz
+  # API für die Kommunikation mit der Datenbank
   api:
     build: ./api
     image: localhost:5000/alpineservice-api:1.0.0
     environment:
-      DB_HOST: db                                    # Docker-DNS: Servicename statt IP
+      DB_HOST: db # Servicename der Datenbank
       DB_PORT: "5432"
       DB_NAME: alpineservice
       DB_USER: alpine
-      DB_PASSWORD_FILE: /run/secrets/db_password     # Passwort nur als Secret-Datei
+      DB_PASSWORD_FILE: /run/secrets/db_password
       API_TOKEN_FILE: /run/secrets/api_token
+
+    # Zugangsdaten werden über Docker Secrets eingebunden
     secrets: [db_password, api_token]
     networks: [frontend, backend]
     depends_on:
@@ -51,51 +58,65 @@ services:
       timeout: 5s
       retries: 3
       start_period: 10s
+
+    # Sicherheitseinstellungen
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+
+    # Ressourcen begrenzen
     cpus: 0.5
     mem_limit: 128m
     pids_limit: 100
     restart: unless-stopped
 
-  # PostgreSQL, nur im internen Netz, Daten im benannten Volume
+  # PostgreSQL-Datenbank
   db:
-    image: postgres:17-alpine                        # offizielles Image, fixe Version
-    user: postgres                                   # läuft nicht als root
+    image: postgres:17-alpine
+    user: postgres # Container läuft nicht als root
     environment:
       POSTGRES_DB: alpineservice
       POSTGRES_USER: alpine
       POSTGRES_PASSWORD_FILE: /run/secrets/db_password
     secrets: [db_password]
+
+    # Daten dauerhaft speichern
     volumes:
-      - db-data:/var/lib/postgresql/data             # persistente Daten
-      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # nur beim ersten Start
-    networks: [backend]                              # kein Host-Port!
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro # Initialisierung beim ersten Start
+
+    networks: [backend]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U alpine -d alpineservice"]
       interval: 10s
       timeout: 3s
       retries: 5
       start_period: 20s
+
+    # Sicherheitseinstellungen
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+
+    # Ressourcen begrenzen
     cpus: 1.0
     mem_limit: 512m
     pids_limit: 200
     restart: unless-stopped
 
+# Trennung von Webserver und Datenbank
 networks:
-  frontend: {}                                       # web <-> api
+  frontend: {} # Webserver und API
   backend:
-    internal: true                                   # api <-> db, kein Internet, nicht von aussen
+    internal: true # Internes Netz für API und Datenbank
 
+# Volume für die Datenbank
 volumes:
   db-data: {}
 
+# Zugangsdaten (nicht in Git speichern)
 secrets:
   db_password:
-    file: ./secrets/db_password.txt                  # nicht in Git (siehe .gitignore)
+    file: ./secrets/db_password.txt
   api_token:
     file: ./secrets/api_token.txt
