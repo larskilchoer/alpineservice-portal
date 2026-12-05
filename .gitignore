@@ -1,0 +1,18 @@
+# Zugangsdaten nie ins Repo (Vorlagen liegen in secrets.example/)
+secrets/
+.env
+
+# Datenbank-Backups enthalten echte Daten
+backup/*.sql
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / Betriebssystem
+.vscode/
+.idea/
+.DS_Store
+
+# Abgabe-Datei wird separat abgegeben
+*.bundle
