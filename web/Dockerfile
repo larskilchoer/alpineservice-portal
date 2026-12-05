@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:1.30.4-alpine
+FROM ghcr.io/nginx/nginx-unprivileged:1.30.4-alpine
 
 LABEL org.opencontainers.image.title="AlpineService Portal"
 LABEL org.opencontainers.image.version="1.0.0"
