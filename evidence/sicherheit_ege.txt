@@ -59,3 +59,20 @@ Sicherheit - DB-Zugriff Web
 wget: bad address 'db:5432'
 T14 - Web UID Kontrolle
 101
+Web-Funktionstest nach erneutem Build
+NAME                  IMAGE                                    COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+alpineservice-web-1   localhost:5000/alpineservice-web:1.0.0   "/docker-entrypoint.…"   web       2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8080->8080/tcp
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sun, 06 Dec 2026 18:10:11 GMT
+Content-Type: text/html
+Content-Length: 5439
+Last-Modified: Sat, 05 Dec 2026 13:44:46 GMT
+Connection: keep-alive
+ETag: "6b14154e-153f"
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+Accept-Ranges: bytes
+
