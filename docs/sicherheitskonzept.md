@@ -66,7 +66,7 @@ Die Tests mit API und DB folgen noch.
 | T20 Web | docker build --check ./web | Keine Warnungen | No warnings found | Ja |
 | T21 | docker compose exec api test -s /run/secrets/api_token && echo OK | OK | Offen | - |
 | T22 | docker compose exec web test -s /run/secrets/api_token ; echo $? | 1 | 1 | Vorläufig OK |
-| T23 | git ls-files \| grep '^secrets/' | Keine Ausgabe | Keine Dateien gefunden | Ja, erneut prüfen |
+| T23 | git ls-files \| grep '^secrets/' | Keine Ausgabe | Keine Dateien gefunden, Exit-Code 1 | Ja |
 | HTTP-Header | curl -I http://127.0.0.1:8080/ | Alle 4 Header vorhanden | Alle vorhanden | Ja |
 | NGINX-Version | curl -I http://127.0.0.1:8080/ | Keine Versionsnummer | Server: nginx | Ja |
 | Schreibschutz | docker compose exec web touch /etc/test | Read-only file system | Read-only file system | Ja |
@@ -74,11 +74,11 @@ Die Tests mit API und DB folgen noch.
 | Container-Rechte API | docker inspect alpineservice-api-1 | ALL, no-new-privileges | Offen | - |
 | DB-Zugriff | docker compose exec web wget -qO- http://db:5432 | Schlägt fehl | Bad address | Vorläufig OK |
 | Token | POST ohne Token | HTTP 401 | Offen | - |
-| Secret-Rechte | ls -ld secrets; ls -l secrets | Ordner 700 | Ordner fehlt noch | - |
-
+| Secret-Rechte | ls -ld secrets; ls -l secrets | Ordner 700, Dateien 644 | Ordner 700, Dateien 644 | Ja |
+T23 habe ich nach dem Erstellen der Secrets nochmals geprüft.
+Die Secret-Dateien werden nicht von Git erfasst.
 Die Ausgaben sind in evidence/sicherheit_ege.txt gespeichert.
 T15, T16 und T22 muss ich mit dem ganzen Stack nochmals testen.
-Auch T23 prüfe ich nach dem Erstellen der Secrets erneut.
 Das neu gebaute Web-Image muss vor der Abnahme nochmals
 gestartet und getestet werden.
 

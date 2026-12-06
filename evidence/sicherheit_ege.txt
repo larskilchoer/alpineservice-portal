@@ -76,3 +76,10 @@ Referrer-Policy: no-referrer
 Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
 Accept-Ranges: bytes
 
+Sicherheit - Secret-Dateirechte
+drwx------ 2 student student 4096 Dez  6 19:29 secrets
+insgesamt 8
+-rw-r--r-- 1 student student 48 Dez  6 19:29 api_token.txt
+-rw-r--r-- 1 student student 48 Dez  6 19:29 db_password.txt
+T23 - Kontrolle nach Erstellung der Secrets
+1
