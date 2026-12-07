@@ -1,0 +1,25 @@
+T13 – Backup und Restore
+
+Backup:
+Die Datenbank wurde erfolgreich gesichert.
+
+Backup-Datei:
+backup/backup_2026-12-06_0959.sql
+
+Restore:
+Eine separate Testdatenbank mit dem Namen
+alpineservice_restore wurde erstellt.
+
+Das Backup wurde erfolgreich wiederhergestellt.
+
+Ergebnis des Vergleichs:
+
+Originaldatenbank:
+alpineservice = 3 Tickets
+
+Wiederhergestellte Datenbank:
+alpineservice_restore = 3 Tickets
+
+Ergebnis:
+Backup und Restore erfolgreich getestet.
+Test T13 bestanden.
