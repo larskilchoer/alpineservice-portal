@@ -69,7 +69,7 @@ Der API-Token wird im Authorization-Header übertragen. Das Erstellungsdatum ein
 
 ## 2. Voraussetzungen
 
-Für den Betrieb braucht es eine Ubuntu-VM. Wir empfehlen 2 vCPU, 4 GB RAM und 25 GB Speicher. Auf der VM müssen Docker Engine mit dem Compose-Plugin (Version 2), Git, curl und openssl installiert sein. Der Benutzer muss ausserdem in der Gruppe docker sein. Falls er das noch nicht ist, kann man ihn mit `sudo usermod -aG docker $USER` hinzufügen. Danach muss man sich einmal ab- und wieder anmelden.
+Für den Betrieb braucht es eine Ubuntu-VM. Wir empfehlen 2 vCPU, 4 GB RAM und 25 GB Speicher. Auf der VM müssen Docker Engine mit dem Compose-Plugin (Version 2) und dem Buildx-Plugin, Git, curl und openssl installiert sein. Auf Ubuntu installiert man die Docker-Pakete mit `sudo apt install docker.io docker-compose-v2 docker-buildx`. Der Benutzer muss ausserdem in der Gruppe docker sein. Falls er das noch nicht ist, kann man ihn mit `sudo usermod -aG docker $USER` hinzufügen. Danach muss man sich einmal ab- und wieder anmelden.
 
 Wir haben das Projekt mit diesen Versionen getestet:
 
@@ -78,6 +78,7 @@ Wir haben das Projekt mit diesen Versionen getestet:
 | Betriebssystem | Ubuntu 24.04 LTS (VM `ubuntu-m169`, VMware Workstation) |
 | Docker Engine | 29.1.3 |
 | Docker Compose | 2.40.3 |
+| Docker Buildx | 0.30.1 |
 | Git | 2.43.0 |
 
 ---
