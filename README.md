@@ -10,7 +10,7 @@ Hinweis: Das README ist noch nicht fertig. Die Abschnitte mit (folgt) werden von
 
 ## 1. Architektur
 
-![Logisches Netzwerkschema](docs/netzwerkschema-logisch.png)
+[Logisches Netzwerkschema](docs/netzwerkschema-logisch.png)
 ![Physisches Netzwerkschema](docs/netzwerkschema-physisch.png)
 
 | Service | Image | Port im Container | Host-Port | Netze | Volume / Mounts | Läuft als |
@@ -31,7 +31,7 @@ Die API verbindet die Webseite mit der Datenbank. Sie verarbeitet Anfragen und l
 
 **Endpunkte:**
 
-| Methode | Pfad | Beschreibung |
+S| Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | `/api/health` | Prüft, ob die Datenbank erreichbar ist. |
 | GET | `/api/tickets` | Gibt alle gespeicherten Tickets zurück. |
@@ -162,9 +162,11 @@ Alle Tests sind im [Testkonzept](docs/testkonzept.md) beschrieben. Dort steht be
 ---
 
 ## 7. Backup und Restore
+Für die Datensicherung haben wir `pg_dump` verwendet. Damit speichern wir die Datenbank `alpineservice` als SQL-Datei im Ordner `backup`. Falls wir die Daten später wieder brauchen, können wir sie mit `psql` wiederherstellen.
 
-(folgt, Gian. Details in docs/backup-restore.md)
+Damit wir sicher sind, dass alles funktioniert, haben wir die Wiederherstellung zuerst mit einer separaten Datenbank namens `alpineservice_restore` getestet. Anschliessend haben wir mit einem Befehl überprüft, wie viele Tickets in der Datenbank vorhanden sind.
 
+Die genaue Anleitung und unsere Testergebnisse sind in `docs/backup-restore.md` und `evidence/backup-restore_gian.txt` zu finden.
 ---
 
 ## 8. Sicherheit
