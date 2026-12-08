@@ -1,13 +1,10 @@
 # AlpineService Portal
 
-Modul 169 – Services mit Containern bereitstellen, LB3 Gruppenprojekt.
+Dieses Projekt ist unsere LB3 im Modul 169 (Services mit Containern bereitstellen).
 
-Lokal betriebene, containerisierte Serviceplattform für ein KMU: Mitarbeitende sehen
-Service-Tickets (z. B. "Drucker defekt") und erfassen neue. Die Lösung besteht aus
-Reverse Proxy mit Webseite, API und Datenbank und wird vollständig mit Docker Compose
-bereitgestellt.
+Das AlpineService Portal ist eine kleine Serviceplattform für ein KMU, welche lokal mit Containern betrieben wird. Die Mitarbeitenden sehen darin ihre Service-Tickets, zum Beispiel "Drucker defekt", und können auch neue Tickets erfassen. Die Lösung besteht aus einem Webserver mit Reverse Proxy, einer API und einer Datenbank. Alle drei Services werden mit Docker Compose bereitgestellt.
 
-> Status: Grundgerüst. Abschnitte mit *(folgt)* werden von den zuständigen Personen ergänzt.
+Hinweis: Das README ist noch nicht fertig. Die Abschnitte mit (folgt) werden von den zuständigen Personen ergänzt.
 
 ---
 
@@ -18,16 +15,15 @@ bereitgestellt.
 
 | Service | Image | Port im Container | Host-Port | Netze | Volume / Mounts | Läuft als |
 |---|---|---|---|---|---|---|
-| web | `localhost:5000/alpineservice-web:1.0.0` (Basis `nginxinc/nginx-unprivileged`) | 8080 | `127.0.0.1:8080` | frontend | – | uid 101 |
-| api | `localhost:5000/alpineservice-api:1.0.0` (Basis `python:3.13-slim`) | 8000 | – | frontend, backend | – | uid 10001 |
-| db | `postgres:17-alpine` | 5432 | – | backend (internal) | `db-data` → `/var/lib/postgresql/data`, `./db/init.sql` (ro) | postgres (uid 70) |
+| web | `localhost:5000/alpineservice-web:1.0.0` (Basis `ghcr.io/nginx/nginx-unprivileged`) | 8080 | `127.0.0.1:8080` | frontend | - | uid 101 |
+| api | `localhost:5000/alpineservice-api:1.0.0` (Basis `python:3.13-slim`) | 8000 | - | frontend, backend | - | uid 10001 |
+| db | `postgres:17-alpine` | 5432 | - | backend (internal) | `db-data` auf `/var/lib/postgresql/data`, `./db/init.sql` (nur lesen) | postgres (uid 70) |
 
-**Datenfluss:** Browser → `http://127.0.0.1:8080` → **web** → `http://api:8000/api/...` → **api** → `db:5432` (SQL) → **db**
+Der Browser öffnet die Seite über http://127.0.0.1:8080. Der Webserver (web) leitet alle Anfragen unter `/api/` an die API weiter, welche auf Port 8000 läuft. Die API holt die Daten aus der Datenbank (db) auf Port 5432.
 
-- Nur `web` veröffentlicht einen Port am Host, und nur auf `127.0.0.1`.
-- `backend` ist ein internes Netz: `web` kann die Datenbank nicht erreichen, `db` hat kein Internet.
-- Interne Namensauflösung über Docker-DNS (Servicenamen `web`, `api`, `db`).
-- Startreihenfolge über Healthchecks: `db` healthy → `api` healthy → `web`.
+Nur der Webserver veröffentlicht einen Port am Host. Dieser Port ist nur auf 127.0.0.1 offen und deshalb nur in der VM erreichbar. Das Netz backend ist ein internes Netz. Der Webserver kann die Datenbank darum nicht erreichen, und die Datenbank hat auch keinen Zugang zum Internet. Die Services finden sich gegenseitig über ihren Namen (web, api, db), da Docker einen eigenen DNS mitbringt.
+
+Die Reihenfolge beim Start wird über Healthchecks gesteuert. Zuerst muss die Datenbank healthy sein, danach die API. Erst dann startet der Webserver.
 
 ### API-Schnittstelle
 
@@ -73,11 +69,9 @@ Der API-Token wird im Authorization-Header übertragen. Das Erstellungsdatum ein
 
 ## 2. Voraussetzungen
 
-- Ubuntu-VM (VMware Workstation), empfohlen 2 vCPU, 4 GB RAM, 25 GB Disk
-- Docker Engine mit Compose-Plugin v2
-- Git, curl, openssl
+Für den Betrieb braucht es eine Ubuntu-VM. Wir empfehlen 2 vCPU, 4 GB RAM und 25 GB Speicher. Auf der VM müssen Docker Engine mit dem Compose-Plugin (Version 2), Git, curl und openssl installiert sein. Der Benutzer muss ausserdem in der Gruppe docker sein. Falls er das noch nicht ist, kann man ihn mit `sudo usermod -aG docker $USER` hinzufügen. Danach muss man sich einmal ab- und wieder anmelden.
 
-Getestet auf:
+Wir haben das Projekt mit diesen Versionen getestet:
 
 | Komponente | Version |
 |---|---|
@@ -85,105 +79,108 @@ Getestet auf:
 | Docker Engine | 29.1.3 |
 | Docker Compose | 2.40.3 |
 | Git | 2.43.0 |
-- Benutzer ist in der Gruppe `docker` (`sudo usermod -aG docker $USER`, danach neu anmelden)
 
 ---
 
-## 3. Installation (neuer Host)
+## 3. Installation auf einem neuen Host
+
+Die folgenden Befehle werden im Terminal der VM ausgeführt. Die Secrets werden bei jeder Installation neu erzeugt und nie ins Git hochgeladen.
 
 ```bash
 # 1. Repository holen
 git clone https://github.com/larskilchoer/alpineservice-portal.git
 cd alpineservice-portal
 
-# 2. Secrets erzeugen (werden nie committet)
+# 2. Secrets erzeugen
 mkdir -p secrets
 openssl rand -hex 24 | tr -d '\n' > secrets/db_password.txt
 openssl rand -hex 24 | tr -d '\n' > secrets/api_token.txt
 chmod 700 secrets
 chmod 644 secrets/*.txt
 
-# 3. Konfiguration prüfen (keine Ausgabe = ok)
+# 3. Konfiguration prüfen (keine Ausgabe heisst alles in Ordnung)
 docker compose config -q
 
-# 4a. Starten aus Quellcode
+# 4a. Starten aus dem Quellcode
 docker compose up -d --build --wait
 
-# 4b. ODER Starten aus der Registry (siehe Abschnitt 5)
+# 4b. Oder starten mit den Images aus der Registry (siehe Abschnitt 5)
 # docker compose pull && docker compose up -d --no-build --wait
 
-# 5. Abnahmetest
+# 5. Kontrolle
 docker compose ps
 curl -i http://127.0.0.1:8080/api/health
 ```
 
-Danach im Browser der VM: <http://127.0.0.1:8080>
+Danach kann man die Seite im Browser der VM unter http://127.0.0.1:8080 öffnen.
 
 ---
 
 ## 4. Betrieb
 
-| Aktion | Befehl | Wirkung |
+| Aktion | Befehl | Was passiert |
 |---|---|---|
-| Start | `docker compose up -d --wait` | startet alle Services und wartet auf "healthy" |
-| Stop | `docker compose stop` | stoppt, Container bleiben bestehen |
-| Neustart | `docker compose restart api` | startet einen Service neu |
-| Update | `docker compose up -d --build --wait` | baut geänderte Images und ersetzt betroffene Container |
-| Abbau | `docker compose down` | entfernt Container und Netze, **Daten bleiben** im Volume |
-| Komplett löschen | `docker compose down -v` | entfernt zusätzlich das Volume, **Daten weg** (nur nach Backup!) |
+| Starten | `docker compose up -d --wait` | Alle Services werden gestartet. Der Befehl wartet, bis alle healthy sind. |
+| Stoppen | `docker compose stop` | Die Container werden gestoppt, bleiben aber bestehen. |
+| Neustart | `docker compose restart api` | Ein einzelner Service wird neu gestartet. |
+| Update | `docker compose up -d --build --wait` | Geänderte Images werden neu gebaut und die betroffenen Container ersetzt. |
+| Abbauen | `docker compose down` | Container und Netze werden entfernt. Die Daten bleiben im Volume erhalten. |
+| Alles löschen | `docker compose down -v` | Das Volume wird auch gelöscht und die Daten sind weg. Deshalb vorher immer ein Backup machen. |
 
-*(Details folgen – Rahimi)*
+(Details folgen, Rahimi)
 
 ---
 
 ## 5. Registry und Versionen
 
+Die fertigen Images speichern wir in einer lokalen Registry, welche auf Port 5000 läuft. Auch die Registry ist nur über 127.0.0.1 erreichbar. Mit der Registry kann der Stack später wieder gestartet werden, ohne dass die Images neu gebaut werden müssen. Jede Version bekommt einen festen Tag, und der Digest wird in der Tabelle unten notiert.
+
 ```bash
-# lokale Registry (einmalig)
+# Registry einmalig starten
 docker run -d --name registry --restart unless-stopped -p 127.0.0.1:5000:5000 registry:2
 
-# bauen und veröffentlichen
+# Images bauen und in die Registry hochladen
 docker compose build
 docker compose push
 ```
 
 | Image | Tag | Digest | Git-Commit |
 |---|---|---|---|
-| alpineservice-web | 1.0.0 | *(folgt)* | *(folgt)* |
-| alpineservice-api | 1.0.0 | *(folgt)* | *(folgt)* |
-| postgres | 17-alpine | *(folgt)* | – |
-| nginxinc/nginx-unprivileged | *(Version folgt)* | *(folgt)* | – |
-| python | 3.13-slim | *(folgt)* | – |
+| alpineservice-web | 1.0.0 | (folgt) | (folgt) |
+| alpineservice-api | 1.0.0 | (folgt) | (folgt) |
+| postgres | 17-alpine | (folgt) | - |
+| ghcr.io/nginx/nginx-unprivileged | (folgt) | (folgt) | - |
+| python | 3.13-slim | (folgt) | - |
 
 ---
 
 ## 6. Tests
 
-Alle Tests mit Soll/Ist: [docs/testkonzept.md](docs/testkonzept.md). Nachweise im Ordner `evidence/`.
+Alle Tests sind im [Testkonzept](docs/testkonzept.md) beschrieben. Dort steht bei jedem Test, was herauskommen soll und was effektiv herausgekommen ist. Die Nachweise liegen im Ordner `evidence`.
 
 ---
 
 ## 7. Backup und Restore
 
-*(folgt – Gian, Details in docs/backup-restore.md)*
+(folgt, Gian. Details in docs/backup-restore.md)
 
 ---
 
 ## 8. Sicherheit
 
-*(folgt – Ege, Details in docs/sicherheitskonzept.md)*
+(folgt, Ege. Details in docs/sicherheitskonzept.md)
 
 ---
 
 ## 9. Monitoring und Ressourcen
 
-*(folgt – Rahimi, Details in docs/betrieb-monitoring.md)*
+(folgt, Rahimi. Details in docs/betrieb-monitoring.md)
 
 ---
 
 ## 10. Troubleshooting
 
-*(folgt – Rahimi; Störungsfall in docs/stoerungsprotokoll.md)*
+(folgt, Rahimi. Den Störungsfall beschreiben wir in docs/stoerungsprotokoll.md)
 
 ---
 
@@ -191,12 +188,12 @@ Alle Tests mit Soll/Ist: [docs/testkonzept.md](docs/testkonzept.md). Nachweise i
 
 | Person | Rolle |
 |---|---|
-| Lars | Projektleitung, Git, compose.yaml, Registry/Re-Deploy, README, Testkonzept |
+| Lars | Projektleitung, Git, compose.yaml, Registry und Re-Deploy, README, Testkonzept |
 | Loran | API-Service, API-Tests |
-| Gian | Datenbank, Persistenz, Backup/Restore |
-| Ege | Web/Reverse Proxy, Sicherheitskonzept, Sicherheitstests |
+| Gian | Datenbank, Persistenz, Backup und Restore |
+| Ege | Webserver und Reverse Proxy, Sicherheitskonzept, Sicherheitstests |
 | Rahimi | Netzwerkschema, Monitoring, Ressourcen, Betrieb, Troubleshooting |
 | Yemmi | Präsentation, Arbeitsjournal |
 | Rodney | Präsentation, Demo-Ablauf, Fachfragen |
 
-Arbeitsjournal: [docs/arbeitsjournal.md](docs/arbeitsjournal.md)
+Das Arbeitsjournal ist in [docs/arbeitsjournal.md](docs/arbeitsjournal.md).
