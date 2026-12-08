@@ -176,13 +176,28 @@ Alle Tests sind im [Testkonzept](docs/testkonzept.md) beschrieben. Dort steht be
 
 ## 9. Monitoring und Ressourcen
 
-(folgt, Rahimi. Details in docs/betrieb-monitoring.md)
+Für alle drei Services sind Healthchecks sowie CPU-, RAM- und PID-Limits in der compose.yaml definiert.
+Mit `docker compose ps` überprüfen wir den Status der Container.
+Mit `docker stats --no-stream` kontrollieren wir die Ressourcennutzung und die Speicherlimits.
+Das Skript `./scripts/monitor.sh` zeigt den Containerstatus, die Ressourcennutzung, die letzten Logs und den API-Healthcheck an.
+Weitere Informationen: [Betrieb und Monitoring](docs/betrieb-monitoring.md).
 
 ---
 
 ## 10. Troubleshooting
 
-(folgt, Rahimi. Den Störungsfall beschreiben wir in docs/stoerungsprotokoll.md)
+Bei einer Störung überprüfen wir zuerst den Containerstatus und danach die Logs.
+
+| Problem | Mögliche Ursache | Lösung |
+|---|---|---|
+| API meldet HTTP 503 | Datenbank nicht erreichbar | `docker compose logs db` prüfen und die Datenbank starten. |
+| Container ist unhealthy | Healthcheck schlägt fehl | Logs und Healthcheck prüfen, Ursache beheben. |
+| Webseite nicht erreichbar | Web-Service gestoppt | `docker compose ps -a` prüfen und `docker compose start web` ausführen. |
+| Port 8080 bereits belegt | Ein anderer Dienst verwendet den Port | Mit `ss -tuln` die Portbelegung prüfen und den Konflikt beheben. |
+
+Nach der Fehlerbehebung prüfen wir die Funktion erneut mit `docker compose ps` und `curl -i http://127.0.0.1:8080/api/health`.
+
+Weitere Informationen: [Störungsprotokoll](docs/stoerungsprotokoll.md).
 
 ---
 
