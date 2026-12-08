@@ -1,0 +1,146 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.0 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.3.0">
+  <diagram name="Logisches Netzwerkschema" id="page1">
+    <mxGraphModel dx="1055" dy="1037" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="900" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#20364D;fontSize=26;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;spacing=0;fontStyle=1;" value="AlpineService Portal - Logisches Netzwerkschema" vertex="1">
+          <mxGeometry height="40" width="630" x="345" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#20364D;fontSize=15;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;spacing=0;fontStyle=0;" value="Entwurf – compose.yaml (Commit 89af75b) | IP-Adressen und Funktionstests noch offen" vertex="1">
+          <mxGeometry height="24" width="610" x="365" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="host" parent="1" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#20364D;fontColor=#20364D;fontSize=17;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;verticalAlign=top;align=left;fontStyle=1;spacingTop=8;spacingLeft=12;" value="Ubuntu-VM / Docker Host | Compose-Projekt: alpineservice" vertex="1">
+          <mxGeometry height="655" width="1260" x="30" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#20364D;fontSize=15;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Firefox (in der VM)&lt;br&gt;http://127.0.0.1:8080" vertex="1">
+          <mxGeometry height="70" width="230" x="60" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="port" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#20364D;fontSize=15;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Port-Mapping (nur Loopback)&lt;div&gt;127.0.0.1:8080 → 8080/tcp&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="265" x="410" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="stack" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#EAF5FF;strokeColor=#2496ED;fontColor=#174F80;fontSize=16;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;verticalAlign=top;align=left;fontStyle=1;spacingTop=8;spacingLeft=12;" value="Docker Compose – Services und Netzmitgliedschaft" vertex="1">
+          <mxGeometry height="295" width="1200" x="60" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="front" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DCEEFF;strokeColor=#2496ED;fontColor=#174F80;fontSize=15;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;verticalAlign=top;align=left;fontStyle=1;spacingTop=8;spacingLeft=12;" value="frontend · alpineservice_frontend · bridge&lt;br&gt;Subnetz / Gateway: offen" vertex="1">
+          <mxGeometry height="225" width="705" x="80" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="back" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DDF3E4;strokeColor=#39805B;fontColor=#14532D;fontSize=15;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;verticalAlign=top;align=left;fontStyle=1;spacingTop=8;spacingLeft=12;" value="backend · alpineservice_backend · bridge · internal: true&lt;div&gt;Subnetz / Gateway: noch zu ermitteln&lt;/div&gt;" vertex="1">
+          <mxGeometry height="200" width="705" x="540" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#009639;strokeColor=#006B29;fontColor=#FFFFFF;fontSize=14;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="&lt;div style=&quot;&quot;&gt;&lt;i&gt;web · NGINX&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;i&gt;Port: 8080/tcp&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;i&gt;UID: 101 (Soll)&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;i&gt;localhost:5000/alpineservice-web:1.0.0&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="260" x="120" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="api" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#459AE0;strokeColor=#285780;fontColor=#FFFFFF;fontSize=13;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="&lt;div style=&quot;&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;i&gt;api · Python 3.13&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;i&gt;Netze: frontend + backend&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;i&gt;Port: 8000/tcp&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;i&gt;UID: 10001 (Soll)&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;&lt;i&gt;localhost:5000/alpineservice-api:1.0.0&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="237" x="563" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#336791;strokeColor=#244B6B;fontColor=#FFFFFF;fontSize=13;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;i&gt;db · PostgreSQL&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;i&gt;Port: 5432/tcp&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;i&gt;UID: 70 (Soll)&lt;/i&gt;&lt;/div&gt;&lt;div style=&quot;text-align: justify;&quot;&gt;&lt;i&gt;postgres:17-alpine&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="220" x="1000" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=0;" target="port" value="HTTP 8080">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="port" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=0;exitX=0.5;exitY=1;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="web" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="220" />
+              <mxPoint x="490" y="394" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="web" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=0;" target="api" value="HTTP /api/... (8000/tcp)">
+          <mxGeometry relative="1" x="-0.1257" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="api" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=0;" target="db" value="SQL (5432/tcp)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dns" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#20364D;fontSize=13;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;spacing=0;fontStyle=0;" value="Docker-DNS: web / api / db · IPs dynamisch, noch offen" vertex="1">
+          <mxGeometry height="28" width="550" x="680" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="token" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FCE7E7;strokeColor=#C24141;fontColor=#991B1B;fontSize=14;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Secret: api_token&lt;br&gt;/run/secrets/api_token" vertex="1">
+          <mxGeometry height="80" width="255" x="65" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="pw" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FCE7E7;strokeColor=#C24141;fontColor=#991B1B;fontSize=14;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Secret: db_password&lt;br&gt;/run/secrets/db_password" vertex="1">
+          <mxGeometry height="80" width="265" x="350" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=13;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Bind Mount (ro): ./db/init.sql&lt;br&gt;/docker-entrypoint-initdb.d/init.sql" vertex="1">
+          <mxGeometry height="80" width="300" x="650" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="vol" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=14;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Named Volume: db-data&lt;br&gt;/var/lib/postgresql/data" vertex="1">
+          <mxGeometry height="80" width="260" x="985" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C24141;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=1;" target="api" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="129" y="560" />
+              <mxPoint x="610" y="560" />
+            </Array>
+            <mxPoint x="192.5" y="620" as="sourcePoint" />
+            <mxPoint x="610" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="pw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C24141;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=1;" target="api" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="416" y="570" />
+              <mxPoint x="667" y="570" />
+            </Array>
+            <mxPoint x="486" y="600" as="sourcePoint" />
+            <mxPoint x="675" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="pw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#C24141;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=1;" target="db" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="630" y="640" />
+              <mxPoint x="630" y="580" />
+              <mxPoint x="1022" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="init" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D97706;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;dashed=1;" target="db" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="875" y="590" />
+              <mxPoint x="1077" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D97706;strokeWidth=2;fontSize=12;fontColor=#20364D;labelBackgroundColor=#FFFFFF;endArrow=none;endFill=1;dashed=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1187" y="600" />
+              <mxPoint x="1190" y="600" />
+            </Array>
+            <mxPoint x="1187" y="602" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#20364D;fontSize=14;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;spacing=0;fontStyle=0;" value="Image-Registry für web/api: localhost:5000 · web und db haben kein gemeinsames Netz · API ist in beiden Netzen." vertex="1">
+          <mxGeometry height="35" width="1180" x="65" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="health" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#20364D;fontSize=16;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Startreihenfolge (depends_on):  db healthy  →  api healthy  →  web startet" vertex="1">
+          <mxGeometry height="48" width="1260" x="30" y="775" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DCEEFF;strokeColor=#2496ED;fontColor=#174F80;fontSize=12;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Frontend / bridge" vertex="1">
+          <mxGeometry height="35" width="180" x="30" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DDF3E4;strokeColor=#39805B;fontColor=#14532D;fontSize=12;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Backend / internal" vertex="1">
+          <mxGeometry height="35" width="180" x="220" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FCE7E7;strokeColor=#C24141;fontColor=#991B1B;fontSize=12;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Secrets" vertex="1">
+          <mxGeometry height="35" width="120" x="410" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=12;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;" value="Speicher" vertex="1">
+          <mxGeometry height="35" width="120" x="540" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontColor=#20364D;fontSize=13;fontFamily=Arial;strokeWidth=2;spacing=7;shadow=0;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;align=left;spacing=0;fontStyle=0;" value="Legende: → Datenfluss   · · ·&gt; Mount / Secret   ─ Speicherverbindung" vertex="1">
+          <mxGeometry height="35" width="610" x="680" y="840" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
