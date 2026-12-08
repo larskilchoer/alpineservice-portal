@@ -1,0 +1,85 @@
+T20 - Docker Build Check Web
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 294B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/nginx/nginx-unprivileged:1.30.4-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 85B done
+#3 DONE 0.0s
+Check complete, no warnings found.
+T14 - Non-Root Web (Einzeltest)
+101
+T15 - Host-Ports (Einzeltest)
+NAME                  IMAGE                                    COMMAND                  SERVICE   CREATED        STATUS                   PORTS
+alpineservice-web-1   localhost:5000/alpineservice-web:1.0.0   "/docker-entrypoint.…"   web       27 hours ago   Up 5 minutes (healthy)   127.0.0.1:8080->8080/tcp
+T16 - Netztrennung (Einzeltest)
+Server:		127.0.0.11
+Address:	127.0.0.11:53
+
+** server can't find db.localdomain: NXDOMAIN
+
+*** Can't find db.localdomain: No answer
+
+T22 - Kein Token-Zugriff fuer Web (Einzeltest)
+1
+T23 - Keine Secrets in Git
+1
+Sicherheit - HTTP-Header
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  5439    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sun, 06 Dec 2026 17:04:13 GMT
+Content-Type: text/html
+Content-Length: 5439
+Last-Modified: Sat, 05 Dec 2026 13:44:46 GMT
+Connection: keep-alive
+ETag: "6b14154e-153f"
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+Accept-Ranges: bytes
+
+Sicherheit - Schreibschutz Web
+touch: /etc/test: Read-only file system
+Sicherheit - Container-Rechte Web
+[ALL] [no-new-privileges:true] true
+Image-Digests
+[nginxinc/nginx-unprivileged@sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c ghcr.io/nginx/nginx-unprivileged@sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c]
+[postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73]
+[localhost:5000/alpineservice-web:1.0.0] sha256:cf5519f4f4f0f2ab6f93f719043c4dd8cdfb17adf108db5245204523d8717181 [localhost:5000/alpineservice-web@sha256:cf5519f4f4f0f2ab6f93f719043c4dd8cdfb17adf108db5245204523d8717181]
+Sicherheit - DB-Zugriff Web
+wget: bad address 'db:5432'
+T14 - Web UID Kontrolle
+101
+Web-Funktionstest nach erneutem Build
+NAME                  IMAGE                                    COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+alpineservice-web-1   localhost:5000/alpineservice-web:1.0.0   "/docker-entrypoint.…"   web       2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8080->8080/tcp
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sun, 06 Dec 2026 18:10:11 GMT
+Content-Type: text/html
+Content-Length: 5439
+Last-Modified: Sat, 05 Dec 2026 13:44:46 GMT
+Connection: keep-alive
+ETag: "6b14154e-153f"
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+Accept-Ranges: bytes
+
+Sicherheit - Secret-Dateirechte
+drwx------ 2 student student 4096 Dez  6 19:29 secrets
+insgesamt 8
+-rw-r--r-- 1 student student 48 Dez  6 19:29 api_token.txt
+-rw-r--r-- 1 student student 48 Dez  6 19:29 db_password.txt
+T23 - Kontrolle nach Erstellung der Secrets
+1

@@ -1,0 +1,17 @@
+Registry-Test, 08.12.2026 20:18
+=== Version
+registry github.com/docker/distribution 2.8.3
+=== Inhalt vor dem Containerwechsel
+{"repositories":["alpineservice-api","alpineservice-web"]}
+
+=== Inhalt nach dem Containerwechsel
+{"repositories":["alpineservice-api","alpineservice-web"]}
+
+{"name":"alpineservice-web","tags":["1.0.0"]}
+
+{"name":"alpineservice-api","tags":["1.0.0"]}
+
+=== Container und Volume
+registry  registry:2.8.3  Up 4 seconds  127.0.0.1:5000->5000/tcp
+DRIVER    VOLUME NAME
+local     registry-data

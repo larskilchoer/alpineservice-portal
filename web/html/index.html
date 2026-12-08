@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>AlpineService Portal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eee;
+        }
+
+        input, textarea {
+            width: 300px;
+            padding: 5px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>AlpineService Portal</h1>
+
+    <p>Systemstatus: <strong id="systemstatus">Wird geprüft...</strong></p>
+
+    <h2>Alle Tickets</h2>
+    <p id="listenmeldung"></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Titel</th>
+                <th>Beschreibung</th>
+                <th>Status</th>
+                <th>Erstellt am</th>
+            </tr>
+        </thead>
+        <tbody id="tickets"></tbody>
+    </table>
+
+    <h2>Neues Ticket</h2>
+
+    <form id="ticketform">
+        <label for="titel">Titel</label><br>
+        <input type="text" id="titel" maxlength="200"><br>
+
+        <label for="beschreibung">Beschreibung</label><br>
+        <textarea id="beschreibung"></textarea><br>
+
+        <label for="token">API-Token</label><br>
+        <input type="password" id="token"><br>
+
+        <button type="submit">Ticket erstellen</button>
+    </form>
+
+    <p id="meldung"></p>
+
+    <script>
+        // Systemstatus prüfen
+        async function systemPruefen() {
+            const status = document.getElementById("systemstatus");
+
+            try {
+                const antwort = await fetch("/api/health");
+                const daten = await antwort.json();
+
+                if (antwort.ok && daten.status === "ok" && daten.db === "ok") {
+                    status.textContent = "System OK";
+                    status.style.color = "green";
+                } else {
+                    throw new Error();
+                }
+            } catch {
+                status.textContent = "Störung";
+                status.style.color = "red";
+            }
+        }
+
+        // Tickets laden und anzeigen
+        async function ticketsLaden() {
+            const tabelle = document.getElementById("tickets");
+            const meldung = document.getElementById("listenmeldung");
+
+            tabelle.textContent = "";
+            meldung.textContent = "";
+
+            try {
+                const antwort = await fetch("/api/tickets");
+
+                if (!antwort.ok) {
+                    throw new Error();
+                }
+
+                const tickets = await antwort.json();
+
+                for (const ticket of tickets) {
+                    const zeile = document.createElement("tr");
+
+                    const werte = [
+                        ticket.id,
+                        ticket.titel,
+                        ticket.beschreibung,
+                        ticket.status,
+                        ticket.erstellt_am
+                    ];
+
+                    for (const wert of werte) {
+                        const zelle = document.createElement("td");
+                        zelle.textContent = wert;
+                        zeile.appendChild(zelle);
+                    }
+
+                    tabelle.appendChild(zeile);
+                }
+            } catch {
+                meldung.textContent = "Tickets konnten nicht geladen werden.";
+            }
+        }
+
+        // Neues Ticket erstellen
+        document.getElementById("ticketform").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const titel = document.getElementById("titel").value;
+            const beschreibung = document.getElementById("beschreibung").value;
+            const token = document.getElementById("token").value;
+            const meldung = document.getElementById("meldung");
+
+            meldung.style.color = "red";
+
+            try {
+                const antwort = await fetch("/api/tickets", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer " + token
+                    },
+                    body: JSON.stringify({
+                        titel: titel,
+                        beschreibung: beschreibung
+                    })
+                });
+
+                if (antwort.status === 201) {
+                    meldung.textContent = "Ticket erfolgreich erstellt.";
+                    meldung.style.color = "green";
+                    document.getElementById("ticketform").reset();
+                    ticketsLaden();
+                } else if (antwort.status === 401) {
+                    meldung.textContent = "API-Token falsch oder fehlt.";
+                } else if (antwort.status === 400) {
+                    meldung.textContent = "Titel fehlt oder Eingabe ungültig.";
+                } else {
+                    meldung.textContent = "Fehler beim Erstellen des Tickets.";
+                }
+            } catch {
+                meldung.textContent = "API nicht erreichbar.";
+            }
+        });
+
+        systemPruefen();
+        ticketsLaden();
+    </script>
+
+</body>
+</html>
