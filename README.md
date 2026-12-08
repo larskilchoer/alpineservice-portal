@@ -10,7 +10,7 @@ Hinweis: Das README ist noch nicht fertig. Die Abschnitte mit (folgt) werden von
 
 ## 1. Architektur
 
-[Logisches Netzwerkschema](docs/netzwerkschema-logisch.png)
+![Logisches Netzwerkschema](docs/netzwerkschema-logisch.png)
 ![Physisches Netzwerkschema](docs/netzwerkschema-physisch.png)
 
 | Service | Image | Port im Container | Host-Port | Netze | Volume / Mounts | Läuft als |
@@ -30,8 +30,7 @@ Die Reihenfolge beim Start wird über Healthchecks gesteuert. Zuerst muss die Da
 Die API verbindet die Webseite mit der Datenbank. Sie verarbeitet Anfragen und liefert die Ergebnisse im JSON-Format zurück.
 
 **Endpunkte:**
-
-S| Methode | Pfad | Beschreibung |
+| Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | `/api/health` | Prüft, ob die Datenbank erreichbar ist. |
 | GET | `/api/tickets` | Gibt alle gespeicherten Tickets zurück. |
@@ -45,6 +44,7 @@ S| Methode | Pfad | Beschreibung |
 - `503`: Die Datenbank ist nicht erreichbar.
 
 **Beispiele:**
+
 
 Datenbankverbindung prüfen:
 
@@ -200,3 +200,4 @@ Die genaue Anleitung und unsere Testergebnisse sind in `docs/backup-restore.md` 
 | Rodney | Präsentation, Demo-Ablauf, Fachfragen |
 
 Das Arbeitsjournal ist in [docs/arbeitsjournal.md](docs/arbeitsjournal.md).
+
