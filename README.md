@@ -134,24 +134,25 @@ Danach kann man die Seite im Browser der VM unter http://127.0.0.1:8080 öffnen.
 
 ## 5. Registry und Versionen
 
-Die fertigen Images speichern wir in einer lokalen Registry, welche auf Port 5000 läuft. Auch die Registry ist nur über 127.0.0.1 erreichbar. Mit der Registry kann der Stack später wieder gestartet werden, ohne dass die Images neu gebaut werden müssen. Jede Version bekommt einen festen Tag, und der Digest wird in der Tabelle unten notiert.
+Die fertigen Images speichern wir in einer lokalen Registry, welche auf Port 5000 läuft. Auch die Registry ist nur über 127.0.0.1 erreichbar. Die Images liegen im Volume `registry-data`. So bleiben sie erhalten, auch wenn der Registry-Container gelöscht und neu erstellt wird. Den Test dazu findet man in evidence/registry_lars.txt. Mit der Registry kann der Stack später wieder gestartet werden, ohne dass die Images neu gebaut werden müssen. Jede Version bekommt einen festen Tag, und der Digest wird in der Tabelle unten notiert.
 
 ```bash
 # Registry einmalig starten
-docker run -d --name registry --restart unless-stopped -p 127.0.0.1:5000:5000 registry:2
+docker run -d --name registry --restart unless-stopped -p 127.0.0.1:5000:5000 -v registry-data:/var/lib/registry registry:2.8.3
 
 # Images bauen und in die Registry hochladen
 docker compose build
 docker compose push
 ```
 
-| Image | Tag | Digest | Git-Commit |
-|---|---|---|---|
-| alpineservice-web | 1.0.0 | (folgt) | (folgt) |
-| alpineservice-api | 1.0.0 | (folgt) | (folgt) |
-| postgres | 17-alpine | `sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0` | - |
-| ghcr.io/nginx/nginx-unprivileged | 1.30.4-alpine | `sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c` | - |
-| python | 3.13-slim | `sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7` | - |
+| Image | Tag | Plattform | Digest | Git-Commit |
+|---|---|---|---|---|
+| alpineservice-web | 1.0.0 | linux/amd64 | (folgt) | (folgt) |
+| alpineservice-api | 1.0.0 | linux/amd64 | (folgt) | (folgt) |
+| postgres | 17-alpine | linux/amd64 | `sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0` | - |
+| ghcr.io/nginx/nginx-unprivileged | 1.30.4-alpine | linux/amd64 | `sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c` | - |
+| python | 3.13-slim | linux/amd64 | `sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7` | - |
+| registry | 2.8.3 | linux/amd64 | `sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373` | - |
 
 ---
 
