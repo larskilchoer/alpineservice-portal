@@ -27,7 +27,43 @@ Die Reihenfolge beim Start wird über Healthchecks gesteuert. Zuerst muss die Da
 
 ### API-Schnittstelle
 
-(folgt, Loran)
+Die API verbindet die Webseite mit der Datenbank. Sie verarbeitet Anfragen und liefert die Ergebnisse im JSON-Format zurück.
+
+**Endpunkte:**
+
+| Methode | Pfad | Beschreibung |
+|---|---|---|
+| GET | `/api/health` | Prüft, ob die Datenbank erreichbar ist. |
+| GET | `/api/tickets` | Gibt alle gespeicherten Tickets zurück. |
+| POST | `/api/tickets` | Erstellt ein neues Ticket. Benötigt einen gültigen API-Token. |
+
+**Fehlercodes:**
+
+- `400`: Ungültige Anfrage oder fehlender Titel.
+- `401`: API-Token fehlt oder ist ungültig.
+- `404`: Der angefragte Pfad wurde nicht gefunden.
+- `503`: Die Datenbank ist nicht erreichbar.
+
+**Beispiele:**
+
+Datenbankverbindung prüfen:
+
+```bash
+curl -i http://127.0.0.1:8080/api/health
+```
+
+Neues Ticket erstellen:
+
+```bash
+TOKEN=$(cat secrets/api_token.txt)
+
+curl -i -X POST http://127.0.0.1:8080/api/tickets \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $TOKEN" \
+  -d '{"titel":"Drucker defekt","beschreibung":"Büro 2"}'
+```
+
+Der API-Token wird im Authorization-Header übertragen. Das Erstellungsdatum eines Tickets wird im ISO-Format zurückgegeben.
 
 ---
 
