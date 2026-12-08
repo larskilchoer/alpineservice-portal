@@ -1,0 +1,195 @@
+=== hostname
+ubuntu-m169
+=== Ubuntu
+Ubuntu 24.04.5 LTS
+=== CPU / RAM
+4
+               gesamt       benutzt     frei      gemns.  Puffer/Cache verfügbar
+Speicher:      7,7Gi       2,7Gi       1,3Gi       257Mi       4,0Gi       5,0Gi
+Auslager:      4,0Gi          0B       4,0Gi
+=== ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.10.142/24 fe80::20c:29ff:feab:172e/64 
+docker0          DOWN           172.17.0.1/16 fe80::d8f0:87ff:fed6:70c7/64 
+br-f07a5184042f  UP             172.18.0.1/16 fe80::f85c:35ff:fed8:e4da/64 
+br-7e3ca8f583b4  UP             172.19.0.1/16 fe80::6084:d7ff:fedc:2d8d/64 
+veth0d7b27c@if2  UP             fe80::8858:1bff:fe9e:b4da/64 
+veth2efd608@if2  UP             fe80::c064:84ff:fecd:98ab/64 
+vethaabb3a5@if3  UP             fe80::482b:d0ff:fe91:7296/64 
+vethb591281@if2  UP             fe80::940e:cff:feb5:15fc/64 
+=== ip route
+default via 192.168.10.2 dev ens33 proto dhcp src 192.168.10.142 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-f07a5184042f proto kernel scope link src 172.18.0.1 
+172.19.0.0/16 dev br-7e3ca8f583b4 proto kernel scope link src 172.19.0.1 
+192.168.10.0/24 dev ens33 proto kernel scope link src 192.168.10.142 metric 100 
+=== resolvectl status
+Global
+         Protocols: -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+  resolv.conf mode: stub
+
+Link 2 (ens33)
+    Current Scopes: DNS
+         Protocols: +DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+Current DNS Server: 192.168.10.2
+       DNS Servers: 192.168.10.2
+        DNS Domain: localdomain
+
+Link 3 (docker0)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+
+Link 40 (br-f07a5184042f)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+
+Link 41 (br-7e3ca8f583b4)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+
+Link 42 (veth0d7b27c)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+
+Link 43 (veth2efd608)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+
+Link 44 (vethaabb3a5)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+
+Link 45 (vethb591281)
+    Current Scopes: none
+         Protocols: -DefaultRoute -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported
+=== docker compose ps
+NAME                  IMAGE                                    COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+alpineservice-api-1   localhost:5000/alpineservice-api:1.0.0   "python app.py"          api       About a minute ago   Up About a minute (healthy)   8000/tcp
+alpineservice-db-1    postgres:17-alpine                       "docker-entrypoint.s…"   db        About a minute ago   Up About a minute (healthy)   5432/tcp
+alpineservice-web-1   localhost:5000/alpineservice-web:1.0.0   "/docker-entrypoint.…"   web       About a minute ago   Up 53 seconds (healthy)       127.0.0.1:8080->8080/tcp
+=== alpineservice_frontend
+[
+    {
+        "Name": "alpineservice_frontend",
+        "Id": "f07a5184042f952611540909446291424f227dd733e7913f1fddc7d68bba94ae",
+        "Created": "2026-12-08T19:19:51.519065275+01:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "IPRange": "",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "4fa0b24cee8e597dafc2d73387d34880256dfe37c14d675c8b7564056b139df8",
+            "com.docker.compose.network": "frontend",
+            "com.docker.compose.project": "alpineservice",
+            "com.docker.compose.version": "2.40.3"
+        },
+        "Containers": {
+            "8a32e4faf47813e34b2f7e695dbfdb6debfbb3f7bf61558efdee1cdc97babf9f": {
+                "Name": "alpineservice-api-1",
+                "EndpointID": "badf1b631e9f79307b718c51c5c22b00819b327d8d925c3eb2f9802b35bf5c8f",
+                "MacAddress": "06:cd:d9:38:72:cb",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "d06fefa75c80d51ec3705f6e3c1dd84e131eae3c3bd23f4d3d224971ec14bcaf": {
+                "Name": "alpineservice-web-1",
+                "EndpointID": "54ada035bd057ec9d0d936cf446d794496c14f2d6de794193324f67bd2722163",
+                "MacAddress": "5e:7b:3a:c4:df:45",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
+=== alpineservice_backend
+[
+    {
+        "Name": "alpineservice_backend",
+        "Id": "7e3ca8f583b44e7217ba2b45cd49032db30ad243b0582bd71de28c0739796457",
+        "Created": "2026-12-08T19:19:53.606608377+01:00",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.19.0.0/16",
+                    "IPRange": "",
+                    "Gateway": "172.19.0.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "1765e64d6efc0077bf31483135817310b34ffe9d9af2cd19e8ad7855bc874db5",
+            "com.docker.compose.network": "backend",
+            "com.docker.compose.project": "alpineservice",
+            "com.docker.compose.version": "2.40.3"
+        },
+        "Containers": {
+            "8a32e4faf47813e34b2f7e695dbfdb6debfbb3f7bf61558efdee1cdc97babf9f": {
+                "Name": "alpineservice-api-1",
+                "EndpointID": "8262a0ead499524a2e1b2fcf8347e891c7e941d307d2b56af1a4e92e4634ccc3",
+                "MacAddress": "22:d1:82:3c:e0:c6",
+                "IPv4Address": "172.19.0.3/16",
+                "IPv6Address": ""
+            },
+            "fcdb622810e240333cd69c282774ac05a70beb460972724b27f44d4f0b7a823c": {
+                "Name": "alpineservice-db-1",
+                "EndpointID": "cd23a1bb6e025792bfc8316fd1dd6c67d443f9f85dbd129033dd9ba65b4562b2",
+                "MacAddress": "86:74:1e:cb:30:99",
+                "IPv4Address": "172.19.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.19.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]
