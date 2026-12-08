@@ -128,7 +128,7 @@ Danach kann man die Seite im Browser der VM unter http://127.0.0.1:8080 öffnen.
 | Abbauen | `docker compose down` | Container und Netze werden entfernt. Die Daten bleiben im Volume erhalten. |
 | Alles löschen | `docker compose down -v` | Das Volume wird auch gelöscht und die Daten sind weg. Deshalb vorher immer ein Backup machen. |
 
-(Details folgen, Rahimi)
+Weitere Informationen zum Starten, Stoppen und Überprüfen der Anwendung: [Betrieb und Monitoring](docs/betrieb-monitoring.md).
 
 ---
 
