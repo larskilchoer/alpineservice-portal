@@ -149,9 +149,9 @@ docker compose push
 |---|---|---|---|
 | alpineservice-web | 1.0.0 | (folgt) | (folgt) |
 | alpineservice-api | 1.0.0 | (folgt) | (folgt) |
-| postgres | 17-alpine | (folgt) | - |
-| ghcr.io/nginx/nginx-unprivileged | (folgt) | (folgt) | - |
-| python | 3.13-slim | (folgt) | - |
+| postgres | 17-alpine | `sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0` | - |
+| ghcr.io/nginx/nginx-unprivileged | 1.30.4-alpine | `sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c` | - |
+| python | 3.13-slim | `sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7` | - |
 
 ---
 
