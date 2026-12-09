@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.0 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.3.0">
   <diagram name="Page-1" id="LwDBYgC1DIdwIUwlmCu_">
-    <mxGraphModel dx="1368" dy="3124" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="646" dy="2071" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -24,9 +24,6 @@
         </mxCell>
         <mxCell id="gzc7KFKTEeBGScClSjSv-7" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=13;" value="LAN-Netzwerkadapter&#xa;192.168.1.197/24" vertex="1">
           <mxGeometry height="78" width="217" x="890" y="-600" as="geometry" />
-        </mxCell>
-        <mxCell id="gzc7KFKTEeBGScClSjSv-8" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=13;" value="Laptop: LAPTOP-TOCBPF1F&#xa;Windows 11 Home&#xa;Build: 10.0.26300" vertex="1">
-          <mxGeometry height="102" width="252" x="1316" y="-451" as="geometry" />
         </mxCell>
         <mxCell id="gzc7KFKTEeBGScClSjSv-9" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=13;" value="VMnet8: 192.168.10.0/24&#xa;Host-Adapter: 192.168.10.1&#xa;NAT-Gateway: 192.168.10.2" vertex="1">
           <mxGeometry height="102" width="259" x="545" y="-451" as="geometry" />
@@ -52,7 +49,7 @@
         <mxCell id="gzc7KFKTEeBGScClSjSv-16" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=13;" value="db&#xa;PostgreSQL" vertex="1">
           <mxGeometry height="78" width="139" x="779" y="255" as="geometry" />
         </mxCell>
-        <mxCell id="gzc7KFKTEeBGScClSjSv-17" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=13;" value="Lokale Registry - geplant&#xa;127.0.0.1:5000" vertex="1">
+        <mxCell id="gzc7KFKTEeBGScClSjSv-17" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=13;" value="Lokale Registry&#xa;registry:2.8.3&#xa;127.0.0.1:5000&#xa;Volume: registry-data" vertex="1">
           <mxGeometry height="78" width="238" x="968" y="255" as="geometry" />
         </mxCell>
         <mxCell id="gzc7KFKTEeBGScClSjSv-18" edge="1" parent="1" source="gzc7KFKTEeBGScClSjSv-5" style="curved=1;startArrow=none;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="gzc7KFKTEeBGScClSjSv-6" value="">
@@ -83,13 +80,6 @@
             <Array as="points" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="gzc7KFKTEeBGScClSjSv-26" edge="1" parent="1" source="gzc7KFKTEeBGScClSjSv-7" style="curved=1;startArrow=none;endArrow=none;exitX=1;exitY=0.73;entryX=0.5;entryY=0;rounded=0;" target="gzc7KFKTEeBGScClSjSv-8" value="">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1442" y="-501" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
         <mxCell id="gzc7KFKTEeBGScClSjSv-27" edge="1" parent="1" source="gzc7KFKTEeBGScClSjSv-7" style="curved=1;startArrow=none;endArrow=none;exitX=0;exitY=0.73;entryX=0.5;entryY=0;rounded=0;" target="gzc7KFKTEeBGScClSjSv-9" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
@@ -102,7 +92,7 @@
             <Array as="points" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="gzc7KFKTEeBGScClSjSv-29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="&lt;p&gt;&lt;/p&gt;&lt;div&gt;&lt;h2&gt;&lt;strong&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;AlpineService Portal – Physisches Netzwerkschema&lt;/font&gt;&lt;/strong&gt;&lt;/h2&gt;&lt;p&gt;&lt;font&gt;Zielumgebung Lars | Stand: 08.12.2026&lt;/font&gt;&lt;/p&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="gzc7KFKTEeBGScClSjSv-29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;" value="&lt;p&gt;&lt;/p&gt;&lt;div&gt;&lt;h2&gt;&lt;strong&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;AlpineService Portal – Physisches Netzwerkschema&lt;/font&gt;&lt;/strong&gt;&lt;/h2&gt;&lt;p&gt;&lt;font&gt;Zielumgebung Lars | Stand: 09.12.2026&lt;/font&gt;&lt;/p&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="90" width="420" x="621.5" y="-1050" as="geometry" />
         </mxCell>
         <mxCell id="gzc7KFKTEeBGScClSjSv-31" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontStyle=1;fontSize=17;" value="&lt;span&gt;&lt;span&gt;VMware Workstation – NAT&lt;/span&gt;&lt;/span&gt;" vertex="1">
@@ -111,10 +101,10 @@
         <mxCell id="gzc7KFKTEeBGScClSjSv-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=17;fontStyle=1" value="Ubuntu-VM – ubuntu-m169" vertex="1">
           <mxGeometry height="30" width="230" x="95" y="-270" as="geometry" />
         </mxCell>
-        <mxCell id="gzc7KFKTEeBGScClSjSv-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=17;fontStyle=1" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p&gt;Windows-Host – Lars&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
-          <mxGeometry height="70" width="190" x="95" y="-580" as="geometry" />
+        <mxCell id="gzc7KFKTEeBGScClSjSv-34" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontSize=17;fontStyle=1" value="&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;p&gt;&lt;/p&gt;&lt;/td&gt;&lt;td&gt;&lt;p style=&quot;text-align: left;&quot;&gt;Windows-Host – Lars&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 13px; font-weight: normal;&quot;&gt;&lt;div style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&amp;nbsp; LAPTOP-TOCBPF1F&lt;/span&gt;&lt;/div&gt;&lt;/span&gt;&lt;p&gt;&lt;font style=&quot;font-size: 13px; font-weight: normal;&quot;&gt;&amp;nbsp; Windows 11 Home (10.0.26300)&lt;/font&gt;&lt;/p&gt;" vertex="1">
+          <mxGeometry height="140" width="220" x="80" y="-615" as="geometry" />
         </mxCell>
-        <mxCell id="gzc7KFKTEeBGScClSjSv-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontStyle=0;fontSize=13;" value="&lt;div&gt;Webzugriff nur innerhalb der Ubuntu-VM über 127.0.0.1:8080.&lt;/div&gt;&lt;div&gt;Kein veröffentlichter Web-Port am Windows-Host.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Legende:&lt;/div&gt;&lt;div&gt;Durchgezogene Linie = physische / virtuelle Verbindung&lt;/div&gt;&lt;div&gt;Pfeil = Datenfluss&lt;/div&gt;" vertex="1">
+        <mxCell id="gzc7KFKTEeBGScClSjSv-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontStyle=0;fontSize=13;" value="&lt;div&gt;Webzugriff nur innerhalb der Ubuntu-VM über 127.0.0.1:8080.&lt;/div&gt;&lt;div&gt;Kein veröffentlichter Web-Port am Windows-Host.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;Legende:&lt;/b&gt;&lt;/div&gt;&lt;div&gt;Durchgezogene Linie = physische / virtuelle Verbindung&lt;/div&gt;&lt;div&gt;Pfeil = Datenfluss&lt;/div&gt;" vertex="1">
           <mxGeometry height="110" width="380" x="110" y="415" as="geometry" />
         </mxCell>
         <mxCell id="gzc7KFKTEeBGScClSjSv-40" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;autosize=1;resizable=0;fontStyle=1;fontSize=17;" value="Docker Engine / Compose" vertex="1">
