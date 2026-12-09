@@ -168,6 +168,7 @@ Für die Datensicherung haben wir `pg_dump` verwendet. Damit speichern wir die D
 Damit wir sicher sind, dass alles funktioniert, haben wir die Wiederherstellung zuerst mit einer separaten Datenbank namens `alpineservice_restore` getestet. Anschliessend haben wir mit einem Befehl überprüft, wie viele Tickets in der Datenbank vorhanden sind.
 
 Die genaue Anleitung und unsere Testergebnisse sind in `docs/backup-restore.md` und `evidence/backup-restore_gian.txt` zu finden.
+
 ---
 
 ## 8. Sicherheit
