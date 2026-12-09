@@ -1,0 +1,120 @@
+AlpineService Portal - API-Tests Loran
+
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 200 OK
+Server: nginx
+Date: Tue, 08 Dec 2026 19:43:40 GMT
+Content-Type: application/json
+Content-Length: 28
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"status": "ok", "db": "ok"}
+
+HTTP/1.1 200 OK
+Server: nginx
+Date: Tue, 08 Dec 2026 19:44:21 GMT
+Content-Type: application/json
+Content-Length: 555
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+[{"id": 1, "titel": "Drucker im B\u00fcro 2 druckt nicht", "beschreibung": "Der Drucker funktioniert nicht.", "status": "offen", "erstellt_am": "2026-12-08T19:12:39.355631+00:00"}, {"id": 2, "titel": "Laptop f\u00fcr neuen Mitarbeiter einrichten", "beschreibung": "Ein neuer Laptop wird ben\u00f6tigt.", "status": "offen", "erstellt_am": "2026-12-08T19:12:39.355631+00:00"}, {"id": 3, "titel": "VPN-Zugang f\u00fcr Homeoffice", "beschreibung": "Der VPN-Zugang wurde eingerichtet.", "status": "erledigt", "erstellt_am": "2026-12-08T19:12:39.355631+00:00"}]
+
+HTTP/1.1 401 Unauthorized
+Server: nginx
+Date: Tue, 08 Dec 2026 19:44:45 GMT
+Content-Type: application/json
+Content-Length: 25
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"error": "unauthorized"}
+
+HTTP/1.1 201 Created
+Server: nginx
+Date: Tue, 08 Dec 2026 19:45:48 GMT
+Content-Type: application/json
+Content-Length: 165
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"id": 4, "titel": "API-Test Loran", "beschreibung": "Ticket mit g\u00fcltigem Token erstellt", "status": "offen", "erstellt_am": "2026-12-08T19:45:48.449956+00:00"}
+
+HTTP/1.1 400 Bad Request
+Server: nginx
+Date: Tue, 08 Dec 2026 19:46:41 GMT
+Content-Type: application/json
+Content-Length: 30
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"error": "titel is required"}
+
+HTTP/1.1 404 Not Found
+Server: nginx
+Date: Tue, 08 Dec 2026 20:03:19 GMT
+Content-Type: application/json
+Content-Length: 22
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"error": "not found"}
+
+HTTP/1.1 503 Service Unavailable
+Server: nginx
+Date: Tue, 08 Dec 2026 20:03:49 GMT
+Content-Type: application/json
+Content-Length: 33
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"error": "database unavailable"}
+
+HTTP/1.1 503 Service Unavailable
+Server: nginx
+Date: Tue, 08 Dec 2026 20:04:47 GMT
+Content-Type: application/json
+Content-Length: 33
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"error": "database unavailable"}
+
+HTTP/1.1 503 Service Unavailable
+Server: nginx
+Date: Tue, 08 Dec 2026 20:05:57 GMT
+Content-Type: application/json
+Content-Length: 40
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"status": "error", "db": "unreachable"}

@@ -36,7 +36,7 @@ class APIHandler(BaseHTTPRequestHandler):
 
                 if self.path == "/api/health":
                     conn.execute("SELECT 1")
-                    self.send_json(200, {"status": "ok"})
+                    self.send_json(200, {"status": "ok", "db": "ok"})
 
                 elif self.path == "/api/tickets":
                     tickets = conn.execute(
@@ -63,7 +63,10 @@ class APIHandler(BaseHTTPRequestHandler):
                     self.send_json(404, {"error": "not found"})
 
         except psycopg.Error:
-            self.send_json(503, {"error": "database unavailable"})
+            if self.path == "/api/health":
+                self.send_json(503, {"status": "error", "db": "unreachable"})
+            else:
+                self.send_json(503, {"error": "database unavailable"})
 
     def do_POST(self):
         if self.path != "/api/tickets":
