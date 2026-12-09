@@ -17,7 +17,7 @@ TOKEN=$(cat secrets/api_token.txt)
 | T01 | Syntax | `docker compose config -q` | keine Ausgabe, Exit-Code 0 | keine Ausgabe, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T02 | Build | `docker compose build` | beide Images werden ohne Fehler gebaut | beide Images gebaut, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T03 | Start | `docker compose up -d --wait` | alle 3 Services sind healthy | alle 3 Services healthy, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
-| T04 | Funktion | Firefox `http://127.0.0.1:8080` | Seite mit der Ticketliste erscheint | | | |
+| T04 | Funktion | Firefox `http://127.0.0.1:8080` | Seite mit der Ticketliste erscheint | Seite mit 7 Tickets erscheint, Systemstatus "System OK" | ja | evidence/browser_t04_lars.png |
 | T05 | Integration | `curl -i http://127.0.0.1:8080/api/health` | 200, `{"status":"ok","db":"ok"}` | 200, `{"status": "ok", "db": "ok"}` | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T06 | Integration | `curl -i http://127.0.0.1:8080/api/tickets` | 200, JSON-Liste mit den Testdaten | 200, JSON-Liste mit den Tickets | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T07 | API / Auth | POST `/api/tickets` ohne Token | 401 | 401 | ja | evidence/testlauf_2026-12-09_1023.txt |
