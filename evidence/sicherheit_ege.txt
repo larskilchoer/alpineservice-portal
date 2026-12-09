@@ -83,3 +83,44 @@ insgesamt 8
 -rw-r--r-- 1 student student 48 Dez  6 19:29 db_password.txt
 T23 - Kontrolle nach Erstellung der Secrets
 1
+T14 - Non-Root aller Container
+101
+10001
+70
+T15 - Host-Ports kompletter Stack
+NAME                  IMAGE                                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+alpineservice-api-1   localhost:5000/alpineservice-api:1.0.0   "python app.py"          api       10 minutes ago   Up 10 minutes (healthy)   8000/tcp
+alpineservice-db-1    postgres:17-alpine                       "docker-entrypoint.s…"   db        10 minutes ago   Up 10 minutes (healthy)   5432/tcp
+alpineservice-web-1   localhost:5000/alpineservice-web:1.0.0   "/docker-entrypoint.…"   web       10 minutes ago   Up 9 minutes (healthy)    127.0.0.1:8080->8080/tcp
+T16 - Netztrennung kompletter Stack
+Server:		127.0.0.11
+Address:	127.0.0.11:53
+
+** server can't find db.localdomain: NXDOMAIN
+
+*** Can't find db.localdomain: No answer
+
+T21 - API Secret-Zugriff
+OK
+T22 - Web Secret-Zugriff kompletter Stack
+1
+T23 - Kontrolle kompletter Stack
+1
+Image-Digests - 09.12.2026
+[localhost:5000/alpineservice-api:1.0.0] sha256:f9ebe7dab5c998c255a48a7a5f3a4e59e46554db6bb32d732a6e98d35dc39303 [localhost:5000/alpineservice-api@sha256:f9ebe7dab5c998c255a48a7a5f3a4e59e46554db6bb32d732a6e98d35dc39303]
+[localhost:5000/alpineservice-web:1.0.0] sha256:8518f59ab9fd780a4fc00d239c6ffe790bf2da0fdf12f5b5209ae1fce55d169c [localhost:5000/alpineservice-web@sha256:8518f59ab9fd780a4fc00d239c6ffe790bf2da0fdf12f5b5209ae1fce55d169c]
+[postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73]
+[ALL] [no-new-privileges:true] true
+HTTP/1.1 401 Unauthorized
+Server: nginx
+Date: Wed, 09 Dec 2026 12:21:42 GMT
+Content-Type: application/json
+Content-Length: 25
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"error": "unauthorized"}CapDrop=[ALL]
+wget: bad address 'db:5432'

@@ -173,7 +173,13 @@ Die genaue Anleitung und unsere Testergebnisse sind in `docs/backup-restore.md` 
 
 ## 8. Sicherheit
 
-(folgt, Ege. Details in docs/sicherheitskonzept.md)
+Unsere Container laufen ohne Root-Rechte und nur Web ist lokal über Port 8080 erreichbar.
+Die API und die Datenbank sind durch getrennte Netzwerke geschützt.
+Die Zugangsdaten werden als Docker Secrets gespeichert und nicht in Git hochgeladen.
+Mit `docker compose exec web id -u` kann man prüfen, ob Web ohne Root-Rechte läuft.
+Weitere Massnahmen und Testergebnisse stehen im [Sicherheitskonzept](docs/sicherheitskonzept.md).
+
+
 
 ---
 
