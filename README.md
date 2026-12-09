@@ -147,8 +147,8 @@ docker compose push
 
 | Image | Tag | Plattform | Digest | Git-Commit |
 |---|---|---|---|---|
-| alpineservice-web | 1.0.0 | linux/amd64 | (folgt) | (folgt) |
-| alpineservice-api | 1.0.0 | linux/amd64 | (folgt) | (folgt) |
+| alpineservice-web | 1.0.0 | linux/amd64 | `sha256:09b34ccfe56e031160603d70496775aee46520fc3222df96f9955a073ddebb24` | 7c7ab9a |
+| alpineservice-api | 1.0.0 | linux/amd64 | `sha256:4de54b33e777a9c82b8cfb58aa36906e72c8cc722e4316aa20d5ad29a84e22d1` | 7c7ab9a |
 | postgres | 17-alpine | linux/amd64 | `sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0` | - |
 | ghcr.io/nginx/nginx-unprivileged | 1.30.4-alpine | linux/amd64 | `sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c` | - |
 | python | 3.13-slim | linux/amd64 | `sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7` | - |
