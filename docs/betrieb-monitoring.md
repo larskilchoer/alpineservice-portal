@@ -95,9 +95,19 @@ Die Ergebnisse werden im Ordner evidence gespeichert.
 
 | Test | Erwartetes Ergebnis | Ist | Status |
 |---|---|---|---|
-| T03 | Alle Services healthy | Offen | Offen |
-| T05 | HTTP 200, API und DB OK | Offen | Offen |
-| T17 | Ressourcenlimits sichtbar | Offen | Offen |
+| T03 | Alle Services healthy | web, api und db sind healthy | OK |
+| T05 | HTTP 200, API und DB OK | HTTP 200, status: ok, db: ok | OK |
+| T17 | Ressourcenlimits sichtbar | web: 64 MiB, api: 128 MiB, db: 512 MiB | OK |
+
+Die Tests wurden am 09.12.2026 auf meiner Ubuntu-VM
+(m169-ubuntu-docker) durchgeführt.
+
+Getesteter Git-Commit: `6b45712`.
+
+Das Monitoring-Skript wurde erfolgreich ausgeführt.
+Der Exit-Code ist 0.
+
+Nachweis: [monitoring_rahimi.txt](../evidence/monitoring_rahimi.txt)
 
 ## 7. Troubleshooting
 

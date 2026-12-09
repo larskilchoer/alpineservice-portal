@@ -1,0 +1,19 @@
+=== UID-Pruefung - Rahimi ===
+Wed Dec  9 12:00:49 PM CET 2026
+m169-ubuntu-docker
+6b45712
+=== Web UID ===
+101
+=== API UID ===
+10001
+=== PostgreSQL-Prozesse ===
+USER     COMMAND
+postgres postgres
+postgres postgres
+postgres postgres
+postgres postgres
+postgres postgres
+postgres postgres
+postgres ps
+=== PostgreSQL UID ===
+70
