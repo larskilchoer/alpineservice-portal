@@ -4,7 +4,7 @@ In diesem Testkonzept wird jede Anforderung aus dem Auftrag mit einem Test über
 
 Die Tests werden auf einer Ubuntu-24.04-VM in VMware Workstation durchgeführt. Auf der VM laufen Docker 29.1.3, Docker Compose 2.40.3 und Docker Buildx 0.30.1. Für die Tests im Browser verwenden wir Firefox in der VM.
 
-Getesteter Stand: Git-Commit 3e752e5 vom 08.12.2026, automatischer Testlauf mit `scripts/testlauf.sh`
+Getesteter Stand: Git-Commit 7c7ab9a vom 09.12.2026, automatischer Testlauf mit `scripts/testlauf.sh`
 
 Für die Tests mit POST braucht es den API-Token. Der Token wird vor den Tests so in eine Variable geladen:
 
@@ -14,37 +14,37 @@ TOKEN=$(cat secrets/api_token.txt)
 
 | Nr | Testart | Befehl / Aktion | Soll | Ist | OK | Nachweis |
 |---|---|---|---|---|---|---|
-| T01 | Syntax | `docker compose config -q` | keine Ausgabe, Exit-Code 0 | keine Ausgabe, Exit-Code 0 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T02 | Build | `docker compose build` | beide Images werden ohne Fehler gebaut | beide Images gebaut, Exit-Code 0 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T03 | Start | `docker compose up -d --wait` | alle 3 Services sind healthy | alle 3 Services healthy, Exit-Code 0 | ja | evidence/testlauf_2026-12-08_1935.txt |
+| T01 | Syntax | `docker compose config -q` | keine Ausgabe, Exit-Code 0 | keine Ausgabe, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T02 | Build | `docker compose build` | beide Images werden ohne Fehler gebaut | beide Images gebaut, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T03 | Start | `docker compose up -d --wait` | alle 3 Services sind healthy | alle 3 Services healthy, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T04 | Funktion | Firefox `http://127.0.0.1:8080` | Seite mit der Ticketliste erscheint | | | |
-| T05 | Integration | `curl -i http://127.0.0.1:8080/api/health` | 200, `{"status":"ok","db":"ok"}` | 200, aber nur `{"status": "ok"}` ohne `db` | nein | evidence/testlauf_2026-12-08_1935.txt |
-| T06 | Integration | `curl -i http://127.0.0.1:8080/api/tickets` | 200, JSON-Liste mit den Testdaten | 200, JSON-Liste mit den Tickets | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T07 | API / Auth | POST `/api/tickets` ohne Token | 401 | 401 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T08 | API / Auth | POST `/api/tickets` mit `Authorization: Bearer $TOKEN` | 201, neues Ticket | 201 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T09 | API / Fehler | POST mit Token, aber ohne `titel` | 400 | 400 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T10 | API / Fehler | `curl -i http://127.0.0.1:8080/api/gibtsnicht` | 404 | 404 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T11 | API / Fehler | `docker compose stop db`, danach `/api/tickets` aufrufen | 503 | 503 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T12 | Persistenz | Ticket anlegen, `docker compose down`, danach `up -d --wait` | das Ticket ist noch vorhanden | das Ticket "Testlauf" ist noch vorhanden | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T13 | Backup/Restore | Backup erstellen, in die neue DB `alpineservice_restore` zurückspielen, Anzahl Tickets vergleichen | in beiden DBs gleich viele Tickets | 6 Tickets im Original und 6 in `alpineservice_restore` | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T14 | Sicherheit | `docker compose exec web id -u` / `api` / `db` | 101 / 10001 / 70 (nie 0) | 101 / 10001 / 70 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T15 | Sicherheit | `docker compose ps` | nur web hat `127.0.0.1:8080->8080` | web hat `127.0.0.1:8080`, api und db haben keinen Port | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T16 | Sicherheit / Netz | `docker compose exec web nslookup db` | schlägt fehl, da web nicht im Netz backend ist | schlägt fehl, Exit-Code 1 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T17 | Monitoring | `docker stats --no-stream` | die Limits 64 MiB / 128 MiB / 512 MiB sind sichtbar | 64 MiB / 128 MiB / 512 MiB | ja | evidence/testlauf_2026-12-08_1935.txt |
+| T05 | Integration | `curl -i http://127.0.0.1:8080/api/health` | 200, `{"status":"ok","db":"ok"}` | 200, `{"status": "ok", "db": "ok"}` | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T06 | Integration | `curl -i http://127.0.0.1:8080/api/tickets` | 200, JSON-Liste mit den Testdaten | 200, JSON-Liste mit den Tickets | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T07 | API / Auth | POST `/api/tickets` ohne Token | 401 | 401 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T08 | API / Auth | POST `/api/tickets` mit `Authorization: Bearer $TOKEN` | 201, neues Ticket | 201 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T09 | API / Fehler | POST mit Token, aber ohne `titel` | 400 | 400 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T10 | API / Fehler | `curl -i http://127.0.0.1:8080/api/gibtsnicht` | 404 | 404 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T11 | API / Fehler | `docker compose stop db`, danach `/api/tickets` aufrufen | 503 | 503 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T12 | Persistenz | Ticket anlegen, `docker compose down`, danach `up -d --wait` | das Ticket ist noch vorhanden | das Ticket "Testlauf" ist noch vorhanden | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T13 | Backup/Restore | Backup erstellen, in die neue DB `alpineservice_restore` zurückspielen, Anzahl Tickets vergleichen | in beiden DBs gleich viele Tickets | 7 Tickets im Original und 7 in `alpineservice_restore` | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T14 | Sicherheit | `docker compose exec web id -u` / `api` / `db` | 101 / 10001 / 70 (nie 0) | 101 / 10001 / 70 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T15 | Sicherheit | `docker compose ps` | nur web hat `127.0.0.1:8080->8080` | web hat `127.0.0.1:8080`, api und db haben keinen Port | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T16 | Sicherheit / Netz | `docker compose exec web nslookup db` | schlägt fehl, da web nicht im Netz backend ist | schlägt fehl, Exit-Code 1 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T17 | Monitoring | `docker stats --no-stream` | die Limits 64 MiB / 128 MiB / 512 MiB sind sichtbar | 64 MiB / 128 MiB / 512 MiB | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T18 | Re-Deploy | `down -v`, Images löschen, `pull`, `up -d --no-build --wait`, danach T03 bis T06 | alles läuft wieder | | | evidence/redeploy_lars.txt |
 | T19 | Neuer Host | auf einer anderen VM `git clone` und dem README folgen | läuft ohne fremde Hilfe | | | evidence/redeploy-neuer-host_loran.txt |
-| T20 | Statische Prüfung | `docker build --check ./api` und `docker build --check ./web` | keine Warnungen | keine Warnungen, Exit-Code 0 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T21 | Sicherheit / Secrets | `docker compose exec api test -s /run/secrets/api_token && echo OK` | OK | OK, Exit-Code 0 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T22 | Sicherheit / Secrets | `docker compose exec web test -s /run/secrets/api_token` | schlägt fehl, da web keinen Zugriff auf den Token hat | schlägt fehl, Exit-Code 1 | ja | evidence/testlauf_2026-12-08_1935.txt |
-| T23 | Sicherheit / Git | `git ls-files \| grep '^secrets/'` | keine Ausgabe, die Secrets sind nicht im Repo | keine Ausgabe | ja | evidence/testlauf_2026-12-08_1935.txt |
+| T20 | Statische Prüfung | `docker build --check ./api` und `docker build --check ./web` | keine Warnungen | keine Warnungen, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T21 | Sicherheit / Secrets | `docker compose exec api test -s /run/secrets/api_token && echo OK` | OK | OK, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T22 | Sicherheit / Secrets | `docker compose exec web test -s /run/secrets/api_token` | schlägt fehl, da web keinen Zugriff auf den Token hat | schlägt fehl, Exit-Code 1 | ja | evidence/testlauf_2026-12-09_1023.txt |
+| T23 | Sicherheit / Git | `git ls-files \| grep '^secrets/'` | keine Ausgabe, die Secrets sind nicht im Repo | keine Ausgabe | ja | evidence/testlauf_2026-12-09_1023.txt |
 
 Die weiteren Testfälle von Loran (API), Gian (Persistenz) und Ege (Sicherheit) werden noch ergänzt.
 
 ## Gefundene Fehler und Massnahmen
 
-Beim ersten Testlauf am 08.12.2026 gab es 3 FEHLER (evidence/testlauf_2026-12-08_1918.txt). Nach der ersten Korrektur gab es beim zweiten Testlauf noch 1 FEHLER (evidence/testlauf_2026-12-08_1935.txt).
+Beim ersten Testlauf am 08.12.2026 gab es 3 FEHLER (evidence/testlauf_2026-12-08_1918.txt). Nach der ersten Korrektur gab es beim zweiten Testlauf noch 1 FEHLER (evidence/testlauf_2026-12-08_1935.txt). Nach der Korrektur von Loran gab es beim dritten Testlauf am 09.12.2026 keinen FEHLER mehr, alle 28 Prüfungen waren OK (evidence/testlauf_2026-12-09_1023.txt).
 
 | Datum | Test | Fehler | Massnahme | Status |
 |---|---|---|---|---|
 | 08.12.2026 | T20 | `docker build --check` brach ab, da auf der VM das Buildx-Plugin fehlte. Ohne Buildx kennt `docker build` die Option `--check` nicht. | Das Paket `docker-buildx` wurde installiert und im README unter Voraussetzungen ergänzt (Commit 3e752e5). | behoben |
-| 08.12.2026 | T05 | `/api/health` gibt nur `{"status": "ok"}` zurück, das Feld `db` fehlt. Die Webseite zeigt deshalb "Störung" an. | Loran passt `api/app.py` an, damit die Antwort dem API-Vertrag entspricht. | offen |
+| 08.12.2026 | T05 | `/api/health` gibt nur `{"status": "ok"}` zurück, das Feld `db` fehlt. Die Webseite zeigt deshalb "Störung" an. | Loran hat `api/app.py` angepasst, damit die Antwort dem API-Vertrag entspricht (Commit d2a022b, PR #5). Der Retest am 09.12.2026 war OK. | behoben |
