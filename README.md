@@ -30,7 +30,6 @@ Die Reihenfolge beim Start wird über Healthchecks gesteuert. Zuerst muss die Da
 Die API verbindet die Webseite mit der Datenbank. Sie verarbeitet Anfragen und liefert die Ergebnisse im JSON-Format zurück.
 
 **Endpunkte:**
-
 | Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | `/api/health` | Prüft, ob die Datenbank erreichbar ist. |
@@ -45,6 +44,7 @@ Die API verbindet die Webseite mit der Datenbank. Sie verarbeitet Anfragen und l
 - `503`: Die Datenbank ist nicht erreichbar.
 
 **Beispiele:**
+
 
 Datenbankverbindung prüfen:
 
@@ -163,9 +163,11 @@ Alle Tests sind im [Testkonzept](docs/testkonzept.md) beschrieben. Dort steht be
 ---
 
 ## 7. Backup und Restore
+Für die Datensicherung haben wir `pg_dump` verwendet. Damit speichern wir die Datenbank `alpineservice` als SQL-Datei im Ordner `backup`. Falls wir die Daten später wieder brauchen, können wir sie mit `psql` wiederherstellen.
 
-(folgt, Gian. Details in docs/backup-restore.md)
+Damit wir sicher sind, dass alles funktioniert, haben wir die Wiederherstellung zuerst mit einer separaten Datenbank namens `alpineservice_restore` getestet. Anschliessend haben wir mit einem Befehl überprüft, wie viele Tickets in der Datenbank vorhanden sind.
 
+Die genaue Anleitung und unsere Testergebnisse sind in `docs/backup-restore.md` und `evidence/backup-restore_gian.txt` zu finden.
 ---
 
 ## 8. Sicherheit
@@ -199,3 +201,4 @@ Alle Tests sind im [Testkonzept](docs/testkonzept.md) beschrieben. Dort steht be
 | Rodney | Präsentation, Demo-Ablauf, Fachfragen |
 
 Das Arbeitsjournal ist in [docs/arbeitsjournal.md](docs/arbeitsjournal.md).
+
