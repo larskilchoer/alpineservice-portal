@@ -31,7 +31,7 @@ TOKEN=$(cat secrets/api_token.txt)
 | T15 | Sicherheit | `docker compose ps` | nur web hat `127.0.0.1:8080->8080` | web hat `127.0.0.1:8080`, api und db haben keinen Port | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T16 | Sicherheit / Netz | `docker compose exec web nslookup db` | schlägt fehl, da web nicht im Netz backend ist | schlägt fehl, Exit-Code 1 | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T17 | Monitoring | `docker stats --no-stream` | die Limits 64 MiB / 128 MiB / 512 MiB sind sichtbar | 64 MiB / 128 MiB / 512 MiB | ja | evidence/testlauf_2026-12-09_1023.txt |
-| T18 | Re-Deploy | `down -v`, Images löschen, `pull`, `up -d --no-build --wait`, danach T03 bis T06 | alles läuft wieder | | | evidence/redeploy_lars.txt |
+| T18 | Re-Deploy | `down -v`, Images löschen, `pull`, `up -d --no-build --wait`, danach T03 bis T06 | alles läuft wieder | Digests gleich wie im README, alle 3 Services healthy, nur web hat einen Port, Health 200 mit `db` ok, 3 Tickets, Startseite 200 | ja | evidence/redeploy_lars.txt |
 | T19 | Neuer Host | auf einer anderen VM `git clone` und dem README folgen | läuft ohne fremde Hilfe | | | evidence/redeploy-neuer-host_loran.txt |
 | T20 | Statische Prüfung | `docker build --check ./api` und `docker build --check ./web` | keine Warnungen | keine Warnungen, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T21 | Sicherheit / Secrets | `docker compose exec api test -s /run/secrets/api_token && echo OK` | OK | OK, Exit-Code 0 | ja | evidence/testlauf_2026-12-09_1023.txt |
