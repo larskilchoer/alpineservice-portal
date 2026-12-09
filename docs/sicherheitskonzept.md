@@ -23,7 +23,7 @@ Die Container sollen möglichst wenig Rechte haben.
 | Zugriff auf die DB | Die DB liegt im backend-Netz und hat keinen Host-Port. | compose.yaml | T16 |
 | Passwörter im Git | Wir verwenden Docker Secrets und ignorieren secrets/ in Git. | compose.yaml, .gitignore | T21, T22, T23 |
 | Tickets ohne Token erstellen | Für POST braucht man einen gültigen Bearer-Token. | API | HTTP 401 |
-| SQL-Injection | Die API soll parametrisierte SQL-Abfragen verwenden. | api/app.py | Codeprüfung |
+| SQL-Injection | Die API verwendet beim Erstellen von Tickets parametrisierte SQL-Abfragen. | api/app.py | Codeprüfung |
 | XSS / Clickjacking | Ich verwende textContent und Security-Header. | index.html, nginx.conf | Browser, curl -I |
 | Zu hoher Ressourcenverbrauch | Wir begrenzen CPU, RAM und Prozesse. NGINX erlaubt maximal 16 KB pro Anfragekörper. | compose.yaml, nginx.conf | docker inspect |
 
@@ -34,6 +34,7 @@ Für Web verwende ich dieses Basisimage:
 ghcr.io/nginx/nginx-unprivileged:1.30.4-alpine
 
 Das Basisimage der API ist python:3.13-slim.
+Der separate Digest des Python-Basisimages ist lokal nicht verfuegbar.
 NGINX läuft ohne Root-Rechte. Mit der .dockerignore
 schliesse ich unnötige Dateien vom Build aus.
 

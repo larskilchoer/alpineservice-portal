@@ -124,3 +124,17 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; 
 
 {"error": "unauthorized"}CapDrop=[ALL]
 wget: bad address 'db:5432'
+Python-Basisimage - 09.12.2026
+
+Python-Basisimage: python:3.13-slim, separater Digest lokal nicht verfuegbar.
+Sicherheit - SQL-Codepruefung
+        try:
+            with psycopg.connect(**DB) as conn:
+                ticket = conn.execute(
+                    """
+                    INSERT INTO tickets (titel, beschreibung)
+                    VALUES (%s, %s)
+                    RETURNING id, titel, beschreibung, status, erstellt_am
+                    """,
+                    (titel.strip(), beschreibung)
+                ).fetchone()
