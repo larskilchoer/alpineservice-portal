@@ -1,0 +1,188 @@
+Re-Deploy AlpineService Portal (alle Images)
+Datum: 12.12.2026 20:46
+Git-Commit: 13a3fb9
+
+== 1. Bereinigen: docker compose down -v und alle drei Images loeschen
+ Container alpineservice-web-1  Stopping
+ Container alpineservice-web-1  Stopped
+ Container alpineservice-web-1  Removing
+ Container alpineservice-web-1  Removed
+ Container alpineservice-api-1  Stopping
+ Container alpineservice-api-1  Stopped
+ Container alpineservice-api-1  Removing
+ Container alpineservice-api-1  Removed
+ Container alpineservice-db-1  Stopping
+ Container alpineservice-db-1  Stopped
+ Container alpineservice-db-1  Removing
+ Container alpineservice-db-1  Removed
+ Network alpineservice_frontend  Removing
+ Volume alpineservice_db-data  Removing
+ Network alpineservice_backend  Removing
+ Volume alpineservice_db-data  Removed
+ Network alpineservice_frontend  Removed
+ Network alpineservice_backend  Removed
+Untagged: localhost:5000/alpineservice-web:1.0.0
+Deleted: sha256:966d55dde55c7586c3b71d34a360bb8b84f48cd73b073a73451f509864690c1e
+Untagged: localhost:5000/alpineservice-api:1.0.0
+Deleted: sha256:6b06665cf8caed91224f33d976cfbdca042a5014887118eb5243fd82d59a0683
+Untagged: postgres:17-alpine
+Deleted: sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
+keine Images von web, api und db mehr vorhanden
+
+== 2. Images holen: docker compose pull
+ web Pulling 
+ api Pulling 
+ db Pulling 
+ bbce5e9938e7 Pulling fs layer 
+ 0e2840416afa Pulling fs layer 
+ 8cdc2ce84730 Pulling fs layer 
+ c604a3a336e7 Pulling fs layer 
+ bae9da280ff9 Pulling fs layer 
+ 0008c346cb55 Pulling fs layer 
+ 245c884a0e76 Pulling fs layer 
+ b176399a1094 Pulling fs layer 
+ b176399a1094 Already exists 
+ 61be4cc33368 Download complete 
+ 245c884a0e76 Already exists 
+ b176399a1094 Pull complete 
+ 245c884a0e76 Pull complete 
+ web Pulled 
+ 83bb20ba2780 Download complete 
+ bbce5e9938e7 Already exists 
+ 0e2840416afa Already exists 
+ c604a3a336e7 Already exists 
+ 8cdc2ce84730 Already exists 
+ bae9da280ff9 Already exists 
+ 0008c346cb55 Already exists 
+ 0e2840416afa Extracting 1 s
+ c604a3a336e7 Pull complete 
+ 0008c346cb55 Pull complete 
+ bbce5e9938e7 Pull complete 
+ 0e2840416afa Pull complete 
+ 8cdc2ce84730 Pull complete 
+ bae9da280ff9 Pull complete 
+ api Pulled 
+ 9e1bad0720cc Pulling fs layer 
+ 24ffd0f373df Pulling fs layer 
+ fe535386b763 Pulling fs layer 
+ 171522d3f39a Pulling fs layer 
+ 916b0eb93fde Pulling fs layer 
+ 6ebf3eb55fed Pulling fs layer 
+ f2de117a268f Pulling fs layer 
+ 3df561f1dda2 Pulling fs layer 
+ 91a38d14e48c Pulling fs layer 
+ 916b0eb93fde Downloading [=============>                                     ]  1.049MB/3.87MB
+ 916b0eb93fde Download complete 
+ fe535386b763 Downloading [>                                                  ]  1.049MB/115.3MB
+ 916b0eb93fde Extracting 1 s
+ 9e1bad0720cc Download complete 
+ fe535386b763 Downloading [==>                                                ]  5.243MB/115.3MB
+ 916b0eb93fde Extracting 1 s
+ fe535386b763 Downloading [====>                                              ]  11.53MB/115.3MB
+ 24ffd0f373df Download complete 
+ 916b0eb93fde Extracting 1 s
+ fe535386b763 Downloading [=======>                                           ]  17.83MB/115.3MB
+ 171522d3f39a Download complete 
+ 6ebf3eb55fed Download complete 
+ 916b0eb93fde Extracting 1 s
+ 3df561f1dda2 Download complete 
+ fe535386b763 Downloading [==========>                                        ]  24.12MB/115.3MB
+ f2de117a268f Download complete 
+ 916b0eb93fde Extracting 1 s
+ fe535386b763 Downloading [==============>                                    ]  32.51MB/115.3MB
+ 916b0eb93fde Extracting 1 s
+ fe535386b763 Downloading [================>                                  ]   38.8MB/115.3MB
+ 91a38d14e48c Download complete 
+ 916b0eb93fde Pull complete 
+ f2de117a268f Pull complete 
+ 91a38d14e48c Extracting 1 s
+ fe535386b763 Downloading [====================>                              ]  48.23MB/115.3MB
+ 24ffd0f373df Pull complete 
+ 91a38d14e48c Pull complete 
+ fe535386b763 Downloading [=======================>                           ]  53.48MB/115.3MB
+ fe535386b763 Downloading [==========================>                        ]  61.87MB/115.3MB
+ 85e7aefb2297 Download complete 
+ fe535386b763 Downloading [=============================>                     ]  68.16MB/115.3MB
+ fe535386b763 Downloading [================================>                  ]   75.5MB/115.3MB
+ fe535386b763 Downloading [===================================>               ]  81.79MB/115.3MB
+ fe535386b763 Downloading [=======================================>           ]  90.18MB/115.3MB
+ 51d2abc4df16 Download complete 
+ fe535386b763 Downloading [==========================================>        ]  97.52MB/115.3MB
+ fe535386b763 Downloading [=============================================>     ]  104.9MB/115.3MB
+ fe535386b763 Downloading [=================================================> ]  113.2MB/115.3MB
+ fe535386b763 Download complete 
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 1 s
+ fe535386b763 Extracting 2 s
+ fe535386b763 Extracting 2 s
+ fe535386b763 Extracting 2 s
+ fe535386b763 Extracting 2 s
+ fe535386b763 Extracting 2 s
+ fe535386b763 Extracting 2 s
+ 9e1bad0720cc Pull complete 
+ 171522d3f39a Pull complete 
+ 6ebf3eb55fed Pull complete 
+ 3df561f1dda2 Pull complete 
+ fe535386b763 Pull complete 
+ db Pulled 
+
+== 3. Digests nach dem Pull (muessen gleich sein wie im README)
+localhost:5000/alpineservice-web:1.0.0 sha256:09b34ccfe56e031160603d70496775aee46520fc3222df96f9955a073ddebb24
+localhost:5000/alpineservice-api:1.0.0 sha256:4de54b33e777a9c82b8cfb58aa36906e72c8cc722e4316aa20d5ad29a84e22d1
+postgres@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0 sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
+
+== 4. Start ohne Build: docker compose up -d --no-build --wait
+ Network alpineservice_backend  Creating
+ Network alpineservice_backend  Created
+ Network alpineservice_frontend  Creating
+ Network alpineservice_frontend  Created
+ Volume alpineservice_db-data  Creating
+ Volume alpineservice_db-data  Created
+ Container alpineservice-db-1  Creating
+ Container alpineservice-db-1  Created
+ Container alpineservice-api-1  Creating
+ Container alpineservice-api-1  Created
+ Container alpineservice-web-1  Creating
+ Container alpineservice-web-1  Created
+ Container alpineservice-db-1  Starting
+ Container alpineservice-db-1  Started
+ Container alpineservice-db-1  Waiting
+ Container alpineservice-db-1  Healthy
+ Container alpineservice-api-1  Starting
+ Container alpineservice-api-1  Started
+ Container alpineservice-api-1  Waiting
+ Container alpineservice-api-1  Healthy
+ Container alpineservice-web-1  Starting
+ Container alpineservice-web-1  Started
+ Container alpineservice-db-1  Waiting
+ Container alpineservice-web-1  Waiting
+ Container alpineservice-api-1  Waiting
+ Container alpineservice-api-1  Healthy
+ Container alpineservice-db-1  Healthy
+ Container alpineservice-web-1  Healthy
+
+== Abnahmetest
+Images der laufenden Container:
+/alpineservice-web-1 sha256:09b34ccfe56e031160603d70496775aee46520fc3222df96f9955a073ddebb24
+/alpineservice-api-1 sha256:4de54b33e777a9c82b8cfb58aa36906e72c8cc722e4316aa20d5ad29a84e22d1
+/alpineservice-db-1 sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
+T03 Status:
+SERVICE   STATUS                    PORTS
+api       Up 11 seconds (healthy)   8000/tcp
+db        Up 17 seconds (healthy)   5432/tcp
+web       Up 5 seconds (healthy)    127.0.0.1:8080->8080/tcp
+T05 Health:
+HTTP/1.1 200 OK
+{"status": "ok", "db": "ok"}
+T06 Tickets:
+3 Tickets
+Startseite:
+200

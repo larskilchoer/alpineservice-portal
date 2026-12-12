@@ -1,0 +1,34 @@
+Testlauf AlpineService Portal
+Datum: 12.12.2026 20:44
+Git-Commit: 13a3fb9
+
+OK      T01 compose config (Soll: 0, Ist: 0)
+OK      T02 Build (Soll: 0, Ist: 0)
+OK      T03 Start, alle healthy (Soll: 0, Ist: 0)
+OK      T05 GET /api/health (Soll: 200, Ist: 200)
+OK      T05 health meldet db ok (Soll: 0, Ist: 0)
+OK      T06 GET /api/tickets (Soll: 200 mit Tickets, Ist: 200 mit Tickets)
+OK      T07 POST ohne Token (Soll: 401, Ist: 401)
+OK      T08 POST mit Token (Soll: 201, Ist: 201)
+OK      T09 POST ohne Titel (Soll: 400, Ist: 400)
+OK      T10 unbekannter Pfad (Soll: 404, Ist: 404)
+OK      T11 DB gestoppt (Soll: 503, Ist: 503)
+OK      T12 neues Ticket nach down und up noch da (Soll: 0, Ist: 0)
+OK      T13 Restore, gleich viele Tickets (Soll: 5, Ist: 5)
+OK      T14 User web (Soll: 101, Ist: 101)
+OK      T14 User api (Soll: 10001, Ist: 10001)
+OK      T14 User db (Soll: 70, Ist: 70)
+OK      T15 Port web (Soll: 127.0.0.1:8080, Ist: 127.0.0.1:8080)
+OK      T15 Port api (Soll: leer, Ist: leer)
+OK      T15 Port db (Soll: leer, Ist: leer)
+OK      T16 web findet db nicht (Soll: 1, Ist: 1)
+OK      T17 Limit web (Soll: 64MiB, Ist: 64MiB)
+OK      T17 Limit api (Soll: 128MiB, Ist: 128MiB)
+OK      T17 Limit db (Soll: 512MiB, Ist: 512MiB)
+OK      T20 Prüfung Dockerfile api (Soll: 0, Ist: 0)
+OK      T20 Prüfung Dockerfile web (Soll: 0, Ist: 0)
+OK      T21 api hat den Token (Soll: 0, Ist: 0)
+OK      T22 web hat keinen Token (Soll: 1, Ist: 1)
+OK      T23 keine Secrets im Git (Soll: leer, Ist: leer)
+
+Ergebnis: 28 OK, 0 FEHLER
