@@ -2,22 +2,13 @@
 
 ## 1. Hinweise
 
-- Die Zeiten sind auf Viertelstunden gerundet. Pausen sind nicht abgezogen.
-- Die Teammitglieder haben ihre Zeiten selbst gemeldet. Danach wurden sie mit den Commit-Zeiten im Repository abgeglichen.
-- Merge-Commits sind getrennt aufgeführt, da sie nicht als fachliche Commits zählen.
-- Jeder Commit kann über https://github.com/larskilchoer/alpineservice-portal/commit/ID geöffnet werden. Dabei wird ID durch die Kurz-ID ersetzt, zum Beispiel https://github.com/larskilchoer/alpineservice-portal/commit/d2a022b
+Die Zeiten sind auf Viertelstunden gerundet, und die Pausen sind nicht abgezogen. Die Teammitglieder haben ihre Zeiten selbst gemeldet. Danach wurden sie mit den Commit-Zeiten im Repository abgeglichen. Die Merge-Commits sind getrennt aufgeführt, da sie nicht als fachliche Commits zählen.
+
+Jeder Commit kann über https://github.com/larskilchoer/alpineservice-portal/commit/ID geöffnet werden. Dabei wird ID durch die Kurz-ID ersetzt, zum Beispiel https://github.com/larskilchoer/alpineservice-portal/commit/d2a022b
 
 ## 2. Rollen
 
-| Name | Rolle | Verantwortliche Dateien |
-|---|---|---|
-| Lars | Projektleitung, Git, Registry und Re-Deploy, Tests | `compose.yaml`, `README.md`, `docs/testkonzept.md`, `scripts/testlauf.sh` |
-| Loran | API und API-Tests | `api/` |
-| Gian | Datenbank, Persistenz, Backup und Restore | `db/init.sql`, `docs/backup-restore.md` |
-| Ege | Web, Sicherheitskonzept und Sicherheitstests | `web/`, `docs/sicherheitskonzept.md` |
-| Rahimi | Netzwerkschema, Monitoring, Ressourcen und Betrieb | `docs/netzwerkschema-logisch.png`, `docs/netzwerkschema-physisch.png`, `docs/betrieb-monitoring.md`, `scripts/monitor.sh` |
-| Yemmi | Arbeitsjournal und Präsentation | `docs/arbeitsjournal.md` |
-| Rodney | Präsentation und PowerPoint | `praesentation/` |
+Die Rollen und die Dateien pro Person stehen im README in Abschnitt 11.
 
 ## 3. Termine und Zeitplan
 
@@ -140,7 +131,5 @@ Diese Zeiten sind aus den Commit-Zeiten abgeleitet. Rahimi muss sie noch bestät
 - Der Trivy-Scan läuft über eine .tar-Datei und nicht über den Docker-Socket, da man mit dem Docker-Socket den ganzen Host steuern kann.
 - Der Restore-Test läuft in eine separate Datenbank `alpineservice_restore`, damit die richtige Datenbank nicht überschrieben wird.
 - Pull Requests werden mit "Create a merge commit" gemergt, damit jeder Commit mit Namen sichtbar bleibt.
-- Die Demo wird in der Präsentation als Video gezeigt, welches Lars aufnimmt.
+- Die Demo wird in der Präsentation als Video gezeigt, welches Lars am 12.12.2026 aufgenommen hat.
 - Die Abgabe erfolgt als öffentliches GitHub-Repo. Das Repo wird erst am 15.12. öffentlich.
-- Die Probestörung und Probe 1 vom 13.12. und Probe 2 vom 14.12. werden eingetragen.
-- Am 14.12. werden die Commits nochmals gezählt und die Tabellen nachgeführt.

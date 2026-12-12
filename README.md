@@ -23,45 +23,42 @@ Nur der Webserver veröffentlicht einen Port am Host. Dieser Port ist nur auf 12
 
 Die Reihenfolge beim Start wird über Healthchecks gesteuert. Zuerst muss die Datenbank healthy sein, danach die API. Erst dann startet der Webserver.
 
+Die IP-Adressen der VM und der Container stehen in der [Adressierungstabelle](docs/adressierungstabelle.md).
+
 ### API-Schnittstelle
 
-Die API verbindet die Webseite mit der Datenbank. Sie verarbeitet Anfragen und liefert die Ergebnisse im JSON-Format zurück.
+Die API verbindet die Webseite mit der Datenbank. Sie verarbeitet die Anfragen und gibt die Ergebnisse im JSON-Format zurück. Nur für das Erstellen eines Tickets braucht es den API-Token.
 
-**Endpunkte:**
-| Methode | Pfad | Beschreibung |
-|---|---|---|
-| GET | `/api/health` | Prüft, ob die Datenbank erreichbar ist. |
-| GET | `/api/tickets` | Gibt alle gespeicherten Tickets zurück. |
-| POST | `/api/tickets` | Erstellt ein neues Ticket. Benötigt einen gültigen API-Token. |
+| Methode | Pfad | Beschreibung | Token |
+|---|---|---|---|
+| GET | `/api/health` | Prüft, ob die API läuft und die Datenbank erreichbar ist. | nein |
+| GET | `/api/tickets` | Gibt alle gespeicherten Tickets zurück. | nein |
+| POST | `/api/tickets` | Erstellt ein neues Ticket. | ja |
 
-**Fehlercodes:**
+Bei einem Fehler gibt die API einen dieser Codes zurück:
 
-- `400`: Ungültige Anfrage oder fehlender Titel.
-- `401`: API-Token fehlt oder ist ungültig.
-- `404`: Der angefragte Pfad wurde nicht gefunden.
-- `503`: Die Datenbank ist nicht erreichbar.
+| Code | Bedeutung |
+|---|---|
+| 400 | Die Anfrage ist ungültig, zum Beispiel fehlt der Titel. |
+| 401 | Der API-Token fehlt oder ist falsch. |
+| 404 | Den Pfad gibt es nicht. |
+| 503 | Die Datenbank ist nicht erreichbar. |
 
-**Beispiele:**
-
-
-Datenbankverbindung prüfen:
+Der API-Token wird im Header `Authorization` mitgeschickt. Mit diesen Befehlen kann man die API testen:
 
 ```bash
+# Datenbankverbindung prüfen
 curl -i http://127.0.0.1:8080/api/health
-```
 
-Neues Ticket erstellen:
-
-```bash
+# Neues Ticket erstellen
 TOKEN=$(cat secrets/api_token.txt)
-
 curl -i -X POST http://127.0.0.1:8080/api/tickets \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $TOKEN" \
   -d '{"titel":"Drucker defekt","beschreibung":"Büro 2"}'
 ```
 
-Der API-Token wird im Authorization-Header übertragen. Das Erstellungsdatum eines Tickets wird im ISO-Format zurückgegeben.
+Das Erstellungsdatum eines Tickets gibt die API im ISO-Format zurück.
 
 ---
 
@@ -73,7 +70,7 @@ Wir haben das Projekt mit diesen Versionen getestet:
 
 | Komponente | Version |
 |---|---|
-| Betriebssystem | Ubuntu 24.04 LTS (VM `ubuntu-m169`, VMware Workstation) |
+| Betriebssystem | Ubuntu 24.04 LTS (VM `ubuntu-m169` in VMware Workstation, 4 vCPU und 8 GB RAM) |
 | Docker Engine | 29.1.3 |
 | Docker Compose | 2.40.3 |
 | Docker Buildx | 0.30.1 |
@@ -119,20 +116,20 @@ Danach kann man die Seite im Browser der VM unter http://127.0.0.1:8080 öffnen.
 
 | Aktion | Befehl | Was passiert |
 |---|---|---|
+| Konfiguration prüfen | `docker compose config -q` | Die `compose.yaml` wird geprüft. Keine Ausgabe heisst alles in Ordnung. |
 | Starten | `docker compose up -d --wait` | Alle Services werden gestartet. Der Befehl wartet, bis alle healthy sind. |
 | Stoppen | `docker compose stop` | Die Container werden gestoppt, bleiben aber bestehen. |
+| Wieder starten | `docker compose start` | Die gestoppten Container werden wieder gestartet. |
 | Neustart | `docker compose restart api` | Ein einzelner Service wird neu gestartet. |
 | Update | `docker compose up -d --build --wait` | Geänderte Images werden neu gebaut und die betroffenen Container ersetzt. |
 | Abbauen | `docker compose down` | Container und Netze werden entfernt. Die Daten bleiben im Volume erhalten. |
 | Alles löschen | `docker compose down -v` | Das Volume wird auch gelöscht und die Daten sind weg. Deshalb vorher immer ein Backup machen. |
 
-Weitere Informationen zum Starten, Stoppen und Überprüfen der Anwendung: [Betrieb und Monitoring](docs/betrieb-monitoring.md).
-
 ---
 
 ## 5. Registry und Versionen
 
-Die fertigen Images speichern wir in einer lokalen Registry, welche auf Port 5000 läuft. Auch die Registry ist nur über 127.0.0.1 erreichbar. Die Images liegen im Volume `registry-data`. So bleiben sie erhalten, auch wenn der Registry-Container gelöscht und neu erstellt wird. Den Test dazu findet man in evidence/registry_lars.txt. Mit der Registry kann der Stack später wieder gestartet werden, ohne dass die Images neu gebaut werden müssen. Jede Version bekommt einen festen Tag, und der Digest wird in der Tabelle unten notiert.
+Die fertigen Images speichern wir in einer lokalen Registry, welche auf Port 5000 läuft. Auch die Registry ist nur über 127.0.0.1 erreichbar. Die Images liegen im Volume `registry-data`. So bleiben sie erhalten, auch wenn der Registry-Container gelöscht und neu erstellt wird. Den Test dazu findet man in `evidence/registry_lars.txt`. Mit der Registry kann der Stack später wieder gestartet werden, ohne dass die Images neu gebaut werden müssen. Jede Version bekommt einen festen Tag, und der Digest wird in der Tabelle unten notiert.
 
 ```bash
 # Registry einmalig starten
@@ -152,6 +149,8 @@ docker compose push
 | python | 3.13-slim | linux/amd64 | `sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7` | - |
 | registry | 2.8.3 | linux/amd64 | `sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373` | - |
 
+Diese Digests gelten für die Abgabe. Ein Image, welches man selbst neu baut, bekommt einen anderen Digest.
+
 ---
 
 ## 6. Tests
@@ -161,63 +160,58 @@ Alle Tests sind im [Testkonzept](docs/testkonzept.md) beschrieben. Dort steht be
 ---
 
 ## 7. Backup und Restore
-Für die Datensicherung haben wir `pg_dump` verwendet. Damit speichern wir die Datenbank `alpineservice` als SQL-Datei im Ordner `backup`. Falls wir die Daten später wieder brauchen, können wir sie mit `psql` wiederherstellen.
 
-Damit wir sicher sind, dass alles funktioniert, haben wir die Wiederherstellung zuerst mit einer separaten Datenbank namens `alpineservice_restore` getestet. Anschliessend haben wir mit einem Befehl überprüft, wie viele Tickets in der Datenbank vorhanden sind.
+Für die Datensicherung verwenden wir `pg_dump`. Damit speichern wir die Datenbank `alpineservice` als SQL-Datei im Ordner `backup`. Mit `psql` kann man die Daten wiederherstellen. Die Backups enthalten echte Daten und werden deshalb nicht ins Git hochgeladen.
 
-Die genaue Anleitung und unsere Testergebnisse sind in `docs/backup-restore.md` und `evidence/backup-restore_gian.txt` zu finden.
+Den Restore haben wir in einer separaten Datenbank `alpineservice_restore` getestet, damit die richtige Datenbank nicht überschrieben wird. Danach haben wir die Tickets in beiden Datenbanken gezählt (T13). Die Befehle und die Ergebnisse stehen in [Backup und Restore](docs/backup-restore.md).
 
 ---
 
 ## 8. Sicherheit
 
-Unsere Container laufen ohne Root-Rechte und nur Web ist lokal über Port 8080 erreichbar.
-Die API und die Datenbank sind durch getrennte Netzwerke geschützt.
-Die Zugangsdaten werden als Docker Secrets gespeichert und nicht in Git hochgeladen.
-Mit `docker compose exec web id -u` kann man prüfen, ob Web ohne Root-Rechte läuft.
-Weitere Massnahmen und Testergebnisse stehen im [Sicherheitskonzept](docs/sicherheitskonzept.md).
+Alle Container laufen ohne root (web uid 101, api uid 10001, db uid 70). Sie haben keine zusätzlichen Rechte, und web und api sind schreibgeschützt. Nur der Webserver ist über 127.0.0.1:8080 erreichbar. Die Datenbank liegt im internen Netz backend und ist vom Webserver aus nicht erreichbar. Das Passwort der Datenbank und der API-Token sind Docker Secrets und werden nicht ins Git hochgeladen.
 
-
+Die Risiken, die Massnahmen, die Sicherheitstests und die Ergebnisse von Trivy stehen im [Sicherheitskonzept](docs/sicherheitskonzept.md).
 
 ---
 
 ## 9. Monitoring und Ressourcen
 
-Für alle drei Services sind Healthchecks sowie CPU-, RAM- und PID-Limits in der compose.yaml definiert.
-Mit `docker compose ps` überprüfen wir den Status der Container.
-Mit `docker stats --no-stream` kontrollieren wir die Ressourcennutzung und die Speicherlimits.
-Das Skript `./scripts/monitor.sh` zeigt den Containerstatus, die Ressourcennutzung, die letzten Logs und den API-Healthcheck an.
-Weitere Informationen: [Betrieb und Monitoring](docs/betrieb-monitoring.md).
+Alle drei Services haben einen Healthcheck und Limits für CPU, RAM und Prozesse. Diese sind in der `compose.yaml` festgelegt. Den Status prüfen wir mit `docker compose ps` und die Auslastung mit `docker stats --no-stream`. Das Skript `scripts/monitor.sh` zeigt den Status, die Auslastung, die letzten Logs und den Healthcheck der API auf einmal an.
+
+Die Werte der Limits und der Healthchecks stehen in [Betrieb und Monitoring](docs/betrieb-monitoring.md).
 
 ---
 
 ## 10. Troubleshooting
 
-Bei einer Störung überprüfen wir zuerst den Containerstatus und danach die Logs.
+Bei einer Störung prüfen wir zuerst den Status der Container und danach die Logs.
 
-| Problem | Mögliche Ursache | Lösung |
-|---|---|---|
-| API meldet HTTP 503 | Datenbank nicht erreichbar | `docker compose logs db` prüfen und die Datenbank starten. |
-| Container ist unhealthy | Healthcheck schlägt fehl | Logs und Healthcheck prüfen, Ursache beheben. |
-| Webseite nicht erreichbar | Web-Service gestoppt | `docker compose ps -a` prüfen und `docker compose start web` ausführen. |
-| Port 8080 bereits belegt | Ein anderer Dienst verwendet den Port | Mit `ss -tuln` die Portbelegung prüfen und den Konflikt beheben. |
+| Problem | Prüfung | Mögliche Ursache | Lösung |
+|---|---|---|---|
+| Webseite nicht erreichbar | `docker compose ps -a` | Der Service web ist gestoppt. | `docker compose start web` ausführen. |
+| API meldet HTTP 503 | `docker compose logs db` | Die Datenbank ist nicht erreichbar. | Die Datenbank mit `docker compose start db` starten. |
+| API nicht erreichbar | `docker compose logs api` | Der Service api ist gestoppt oder nicht im Netz. | Den Service api und die Netze prüfen. |
+| Container ist unhealthy | `docker compose logs --tail=50` | Der Healthcheck schlägt fehl. | Die Ursache in den Logs suchen und beheben. |
+| Port 8080 ist belegt | `ss -tuln` | Ein anderer Dienst verwendet den Port. | Den Konflikt beheben. |
+| Hohe Auslastung | `docker stats --no-stream` | Ein Container braucht zu viel CPU oder RAM. | Die Auslastung analysieren. |
+| Netzwerk oder DNS | `docker network inspect alpineservice_frontend` | Ein Container ist nicht im richtigen Netz. | Die Netze in der `compose.yaml` prüfen. |
+| Fehler in Compose | `docker compose config -q` | Die `compose.yaml` enthält einen Fehler. | Den Fehler korrigieren. |
 
-Nach der Fehlerbehebung prüfen wir die Funktion erneut mit `docker compose ps` und `curl -i http://127.0.0.1:8080/api/health`.
-
-Weitere Informationen: [Störungsprotokoll](docs/stoerungsprotokoll.md).
+Nach der Behebung prüfen wir die Funktion nochmals mit `docker compose ps`, `curl -i http://127.0.0.1:8080/api/health` und `./scripts/monitor.sh`. Wie wir eine Störung dokumentieren, steht im [Störungsprotokoll](docs/stoerungsprotokoll.md).
 
 ---
 
 ## 11. Team
 
-| Person | Rolle |
-|---|---|
-| Lars | Projektleitung, Git, compose.yaml, Registry und Re-Deploy, README, Testkonzept, Demo-Video |
-| Loran | API-Service, API-Tests |
-| Gian | Datenbank, Persistenz, Backup und Restore |
-| Ege | Webserver und Reverse Proxy, Sicherheitskonzept, Sicherheitstests |
-| Rahimi | Netzwerkschema, Monitoring, Ressourcen, Betrieb, Troubleshooting |
-| Yemmi | Präsentation, Arbeitsjournal |
-| Rodney | Präsentation, Vortrag Tests und Fazit |
+| Person | Rolle | Dateien |
+|---|---|---|
+| Lars | Projektleitung, Git, compose.yaml, Registry und Re-Deploy, README, Testkonzept, Demo-Video | `compose.yaml`, `README.md`, `docs/testkonzept.md`, `scripts/testlauf.sh` |
+| Loran | API-Service, API-Tests | `api/` |
+| Gian | Datenbank, Persistenz, Backup und Restore | `db/init.sql`, `docs/backup-restore.md` |
+| Ege | Webserver und Reverse Proxy, Sicherheitskonzept, Sicherheitstests | `web/`, `docs/sicherheitskonzept.md` |
+| Rahimi | Netzwerkschema, Monitoring, Ressourcen, Betrieb, Troubleshooting | `docs/netzwerkschema-logisch.png`, `docs/netzwerkschema-physisch.png`, `docs/adressierungstabelle.md`, `docs/betrieb-monitoring.md`, `docs/stoerungsprotokoll.md`, `scripts/monitor.sh` |
+| Yemmi | Präsentation, Arbeitsjournal | `docs/arbeitsjournal.md` |
+| Rodney | Präsentation, Vortrag Tests und Fazit | `praesentation/` |
 
-Das Arbeitsjournal ist in [docs/arbeitsjournal.md](docs/arbeitsjournal.md).
+Das Arbeitsjournal mit den Zeiten und Commits pro Person ist in [docs/arbeitsjournal.md](docs/arbeitsjournal.md).

@@ -4,7 +4,7 @@ In diesem Testkonzept wird jede Anforderung aus dem Auftrag mit einem Test über
 
 Die Tests werden auf einer Ubuntu-24.04-VM in VMware Workstation durchgeführt. Auf der VM laufen Docker 29.1.3, Docker Compose 2.40.3 und Docker Buildx 0.30.1. Für die Tests im Browser verwenden wir Firefox in der VM.
 
-Getesteter Stand: Git-Commit 7c7ab9a vom 09.12.2026, automatischer Testlauf mit `scripts/testlauf.sh`
+Getestet haben wir den Stand mit dem Git-Commit 7c7ab9a vom 09.12.2026. Die meisten Tests prüft das Skript `scripts/testlauf.sh` automatisch. Den Browser (T04), den Re-Deploy (T18) und den neuen Host (T19) prüfen wir von Hand.
 
 Für die Tests mit POST braucht es den API-Token. Der Token wird vor den Tests so in eine Variable geladen:
 

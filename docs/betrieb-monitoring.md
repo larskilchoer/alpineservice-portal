@@ -1,33 +1,10 @@
 # Betrieb und Monitoring
 
-**Projekt:** AlpineService Portal
-**Modul:** 169 – LB03
-**Verantwortlich:** Nar Ahmad Rahimi
-**Status:** Entwurf – praktische Tests folgen
+Dieses Dokument hat Rahimi (Nar Ahmad Rahimi) erstellt. Die Befehle für den Betrieb und das Troubleshooting stehen im README in den Abschnitten 4 und 10. Hier stehen die Limits, die Healthchecks und das Monitoring.
 
-## 1. Betrieb der Anwendung
+## 1. Ressourcenlimits
 
-Die Anwendung besteht aus drei Services: web, api und db.
-Alle Services werden mit Docker Compose verwaltet.
-
-| Befehl | Funktion |
-|---|---|
-| `docker compose config -q` | Prüft die Compose-Konfiguration. |
-| `docker compose up -d --build --wait` | Baut und startet die Services. |
-| `docker compose ps` | Zeigt den Status der Services. |
-| `docker compose stop` | Stoppt die Services. |
-| `docker compose start` | Startet bestehende Container. |
-| `docker compose restart api` | Startet den API-Service neu. |
-| `docker compose down` | Entfernt Container und Netzwerke. |
-
-Das Datenbank-Volume bleibt bei `docker compose down`
-bestehen. Mit `docker compose down -v` wird auch das
-Volume gelöscht. Dieser Befehl darf nur nach einem
-Backup verwendet werden.
-
-## 2. Ressourcenlimits
-
-Die Ressourcenlimits sind in der compose.yaml definiert.
+Die Limits sind in der `compose.yaml` festgelegt. Sie verhindern, dass ein einzelner Container zu viele Ressourcen der VM braucht.
 
 | Service | CPU | RAM | PID-Limit |
 |---|---|---|---|
@@ -35,20 +12,11 @@ Die Ressourcenlimits sind in der compose.yaml definiert.
 | api | 0.5 | 128 MiB | 100 |
 | db | 1.0 | 512 MiB | 200 |
 
-Die Limits verhindern, dass einzelne Container
-zu viele Ressourcen des Hosts beanspruchen.
+Zusammen brauchen die Services höchstens 1.75 CPU und 704 MiB RAM. Das passt in die empfohlene VM mit 2 vCPU und 4 GB RAM. Die aktuelle Auslastung zeigt `docker stats --no-stream`.
 
-Die aktuelle Ressourcennutzung wird mit folgendem
-Befehl überprüft:
+## 2. Healthchecks
 
-```bash
-docker stats --no-stream
-```
-
-## 3. Healthchecks
-
-Healthchecks prüfen regelmässig, ob ein Service
-funktionsfähig ist.
+Die Healthchecks prüfen regelmässig, ob ein Service funktioniert.
 
 | Service | Prüfung | Intervall | Timeout | Retries | Startperiode |
 |---|---|---|---|---|---|
@@ -56,86 +24,33 @@ funktionsfähig ist.
 | api | HTTP /api/health | 15s | 5s | 3 | 10s |
 | db | pg_isready | 10s | 3s | 5 | 20s |
 
-Die Startreihenfolge wird durch depends_on gesteuert:
+Die Startreihenfolge aus dem README (Abschnitt 1) ist mit `depends_on` und `condition: service_healthy` umgesetzt.
 
-db healthy → api healthy → web startet
+Alle drei Services haben die Restart-Policy `unless-stopped`. Ein abgestürzter Container wird dadurch automatisch neu gestartet. Ein fehlgeschlagener Healthcheck allein führt aber nicht zu einem Neustart.
 
-Alle drei Services verwenden die Restart-Policy
-unless-stopped. Ein abgestürzter Container kann
-dadurch automatisch neu gestartet werden.
-
-Ein fehlgeschlagener Healthcheck allein führt
-jedoch nicht automatisch zu einem Neustart.
-
-## 4. Monitoring-Befehle
+## 3. Monitoring-Befehle
 
 | Befehl | Funktion |
 |---|---|
-| `docker compose ps -a` | Zeigt alle Projekt-Container. |
-| `docker stats --no-stream` | Zeigt CPU- und RAM-Nutzung. |
+| `docker compose ps -a` | Zeigt alle Container des Projekts mit ihrem Status. |
+| `docker stats --no-stream` | Zeigt die CPU- und RAM-Nutzung. |
 | `docker compose logs --tail=50` | Zeigt die letzten Logmeldungen. |
 | `docker compose logs api` | Zeigt die Logs der API. |
 | `docker compose logs db` | Zeigt die Logs der Datenbank. |
 | `curl -i http://127.0.0.1:8080/api/health` | Prüft die API über den Reverse Proxy. |
 
-## 5. Monitoring-Skript
+## 4. Monitoring-Skript
 
-Das Skript scripts/monitor.sh dient zur schnellen
-Überprüfung der Anwendung.
+Das Skript `scripts/monitor.sh` zeigt den Status der Container, die Auslastung, die letzten 20 Logmeldungen und den Healthcheck der API auf einmal an. Wenn die API nicht erreichbar ist, beendet sich das Skript mit dem Exit-Code 1.
 
-Es zeigt den Containerstatus, die Ressourcennutzung,
-die letzten Logmeldungen und den API-Healthcheck an.
+## 5. Nachweise
 
-## 6. Praktische Nachweise
+Rahimi hat die Tests am 09.12.2026 auf seiner VM (`m169-ubuntu-docker`) mit dem Git-Commit 6b45712 durchgeführt.
 
-Die praktischen Tests werden nach der Integration
-aller Services durchgeführt.
-
-Die Ergebnisse werden im Ordner evidence gespeichert.
-
-| Test | Erwartetes Ergebnis | Ist | Status |
+| Test | Soll | Ist | OK |
 |---|---|---|---|
-| T03 | Alle Services healthy | web, api und db sind healthy | OK |
-| T05 | HTTP 200, API und DB OK | HTTP 200, status: ok, db: ok | OK |
-| T17 | Ressourcenlimits sichtbar | web: 64 MiB, api: 128 MiB, db: 512 MiB | OK |
+| T03 | alle Services healthy | web, api und db sind healthy | ja |
+| T05 | HTTP 200, API und DB OK | HTTP 200, status: ok, db: ok | ja |
+| T17 | Ressourcenlimits sichtbar | web: 64 MiB, api: 128 MiB, db: 512 MiB | ja |
 
-Die Tests wurden am 09.12.2026 auf meiner Ubuntu-VM
-(m169-ubuntu-docker) durchgeführt.
-
-Getesteter Git-Commit: `6b45712`.
-
-Das Monitoring-Skript wurde erfolgreich ausgeführt.
-Der Exit-Code ist 0.
-
-Nachweis: [monitoring_rahimi.txt](../evidence/monitoring_rahimi.txt)
-
-## 7. Troubleshooting
-
-Bei einer Störung wird zuerst der Containerstatus
-überprüft. Danach werden die Logs, die Netzwerke
-und die Ressourcennutzung kontrolliert.
-
-| Problem | Prüfung | Mögliche Lösung |
-|---|---|---|
-| Container läuft nicht | `docker compose ps -a` | Service starten |
-| Container ist unhealthy | `docker compose logs --tail=50` | Ursache prüfen und beheben |
-| Webseite nicht erreichbar | `docker compose logs web` | Web-Service und Port-Mapping prüfen |
-| API nicht erreichbar | `docker compose logs api` | API und Netzwerk prüfen |
-| Datenbank nicht erreichbar | `docker compose logs db` | Datenbankstatus prüfen |
-| Port bereits belegt | `ss -tuln` | Portbelegung prüfen |
-| Hoher Ressourcenverbrauch | `docker stats --no-stream` | Ressourcenverbrauch analysieren |
-| Netzwerkproblem | `docker network ls` | Netzwerkzuordnung prüfen |
-| DNS-Problem | `docker network inspect alpineservice_frontend` | Netzmitgliedschaft und DNS prüfen |
-| Fehler in Compose | `docker compose config -q` | YAML-Konfiguration korrigieren |
-
-Nach jeder Fehlerbehebung wird die Funktion erneut geprüft.
-
-```bash
-docker compose ps
-curl -i http://127.0.0.1:8080/api/health
-./scripts/monitor.sh
-```
-
-Die Ergebnisse werden dokumentiert und die Nachweise
-im Ordner evidence abgelegt.
-
+Das Monitoring-Skript lief ohne Fehler durch (Exit-Code 0). Die Ausgaben stehen in `evidence/monitoring_rahimi.txt`. Die Prüfung der Benutzer-IDs (web 101, api 10001, db 70) steht in `evidence/uid-pruefung_rahimi.txt`.
