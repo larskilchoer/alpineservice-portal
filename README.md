@@ -13,9 +13,9 @@ Das AlpineService Portal ist eine kleine Serviceplattform für ein KMU, welche l
 
 | Service | Image | Port im Container | Host-Port | Netze | Volume / Mounts | Läuft als |
 |---|---|---|---|---|---|---|
-| web | `localhost:5000/alpineservice-web:1.0.0` (Basis `ghcr.io/nginx/nginx-unprivileged`) | 8080 | `127.0.0.1:8080` | frontend | - | uid 101 |
-| api | `localhost:5000/alpineservice-api:1.0.0` (Basis `python:3.13-slim`) | 8000 | - | frontend, backend | - | uid 10001 |
-| db | `postgres:17-alpine` | 5432 | - | backend (internal) | `db-data` auf `/var/lib/postgresql/data`, `./db/init.sql` (nur lesen) | postgres (uid 70) |
+| web | `localhost:5000/alpineservice-web:1.0.0` (Basis `ghcr.io/nginx/nginx-unprivileged`) | 8080 | `127.0.0.1:8080` | frontend | tmpfs auf `/tmp` | uid 101 |
+| api | `localhost:5000/alpineservice-api:1.0.0` (Basis `python:3.13-slim`) | 8000 | - | frontend, backend | tmpfs auf `/tmp`, Secrets `db_password` und `api_token` | uid 10001 |
+| db | `postgres:17-alpine` (mit Digest, siehe Abschnitt 5) | 5432 | - | backend (internal) | `db-data` auf `/var/lib/postgresql/data`, `./db/init.sql` (nur lesen), Secret `db_password` | postgres (uid 70) |
 
 Der Browser öffnet die Seite über http://127.0.0.1:8080. Der Webserver (web) leitet alle Anfragen unter `/api/` an die API weiter, welche auf Port 8000 läuft. Die API holt die Daten aus der Datenbank (db) auf Port 5432.
 
@@ -149,7 +149,7 @@ docker compose push
 | python | 3.13-slim | linux/amd64 | `sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7` | - |
 | registry | 2.8.3 | linux/amd64 | `sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373` | - |
 
-Diese Digests gelten für die Abgabe. Ein Image, welches man selbst neu baut, bekommt einen anderen Digest. Das Image postgres geben wir in der `compose.yaml` nur mit dem Tag `17-alpine` an. Am 12.12.2026 zeigte dieser Tag auf Docker Hub bereits auf einen anderen Digest als in der Tabelle. Wer das Projekt neu installiert, bekommt deshalb ein anderes postgres-Image.
+Diese Digests gelten für die Abgabe. Ein Image, welches man selbst neu baut, bekommt einen anderen Digest. Das Image postgres ist in der `compose.yaml` mit dem Tag und dem Digest aus der Tabelle angegeben. Der Tag `17-alpine` zeigte am 12.12.2026 auf Docker Hub bereits auf einen anderen Digest. Mit dem Digest bekommt man trotzdem bei jeder Installation genau das Image aus der Tabelle.
 
 ---
 
@@ -179,7 +179,7 @@ Die Risiken, die Massnahmen, die Sicherheitstests und die Ergebnisse von Trivy s
 
 Alle drei Services haben einen Healthcheck und Limits für CPU, RAM und Prozesse. Diese sind in der `compose.yaml` festgelegt. Den Status prüfen wir mit `docker compose ps` und die Auslastung mit `docker stats --no-stream`. Das Skript `scripts/monitor.sh` zeigt den Status, die Auslastung, die letzten Logs und den Healthcheck der API auf einmal an.
 
-Die Werte der Limits und der Healthchecks stehen in [Betrieb und Monitoring](docs/betrieb-monitoring.md).
+Die Werte und die Begründung der Limits sowie die Healthchecks stehen in [Betrieb und Monitoring](docs/betrieb-monitoring.md).
 
 ---
 

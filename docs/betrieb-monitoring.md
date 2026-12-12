@@ -6,13 +6,17 @@ Dieses Dokument hat Rahimi (Nar Ahmad Rahimi) erstellt. Die Befehle für den Bet
 
 Die Limits sind in der `compose.yaml` festgelegt. Sie verhindern, dass ein einzelner Container zu viele Ressourcen der VM braucht.
 
-| Service | CPU | RAM | PID-Limit |
-|---|---|---|---|
-| web | 0.25 | 64 MiB | 100 |
-| api | 0.5 | 128 MiB | 100 |
-| db | 1.0 | 512 MiB | 200 |
+Für die Limits gehen wir von einem kleinen KMU mit etwa 10 bis 20 Mitarbeitenden aus. Diese erfassen nur wenige Tickets pro Tag, und es sind selten mehr als fünf Personen gleichzeitig auf dem Portal. Das sind Annahmen, da wir keinen Lasttest gemacht haben. Den Verbrauch im Leerlauf hat Rahimi am 09.12.2026 mit `docker stats` gemessen (`evidence/monitoring_rahimi.txt`).
 
-Zusammen brauchen die Services höchstens 1.75 CPU und 704 MiB RAM. Das passt in die empfohlene VM mit 2 vCPU und 4 GB RAM. Die aktuelle Auslastung zeigt `docker stats --no-stream`.
+| Service | CPU | RAM | PID-Limit | RAM gemessen | Begründung |
+|---|---|---|---|---|---|
+| web | 0.25 | 64 MiB | 100 | 5.2 MiB | nginx liefert nur die Webseite aus und leitet Anfragen an die API weiter. Das braucht wenig RAM und CPU. Mit 64 MiB bleibt genug Reserve für viele gleichzeitige Verbindungen. |
+| api | 0.5 | 128 MiB | 100 | 26.3 MiB | Python mit psycopg braucht schon im Leerlauf etwa 26 MiB. Bei mehreren Anfragen gleichzeitig steigt der Verbrauch. Deshalb hat die API ungefähr das Vierfache als Reserve. |
+| db | 1.0 | 512 MiB | 200 | 26.3 MiB | PostgreSQL braucht im Leerlauf wenig. Bei Abfragen nutzt PostgreSQL aber einen Cache, welcher standardmässig bis 128 MB gross ist, und zusätzlichen Speicher pro Verbindung. Die Datenbank bekommt deshalb am meisten RAM und CPU. |
+
+Die PID-Limits verhindern, dass ein Container unendlich viele Prozesse startet. Gemessen waren es 5 Prozesse bei web, 1 bei der API und 6 bei der Datenbank. Die Datenbank hat ein höheres Limit, da PostgreSQL für jede Verbindung einen eigenen Prozess startet.
+
+Zusammen brauchen die Services höchstens 1.75 CPU und 704 MiB RAM. Das passt in die empfohlene VM mit 2 vCPU und 4 GB RAM. Der Rest bleibt für Ubuntu, Docker und die Registry. Die aktuelle Auslastung zeigt `docker stats --no-stream`.
 
 ## 2. Healthchecks
 

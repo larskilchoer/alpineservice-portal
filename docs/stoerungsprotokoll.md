@@ -1,61 +1,66 @@
 # Störungsprotokoll
 
-Dieses Protokoll hat Rahimi vorbereitet. Es zeigt, wie wir bei einer Störung vorgehen. Als Beispiel ist eine gestoppte Datenbank beschrieben. Die allgemeinen Schritte für das Troubleshooting stehen im README in Abschnitt 10.
+Dieses Protokoll hat Rahimi vorbereitet. Es zeigt, wie wir bei einer Störung vorgehen. Die allgemeinen Schritte für das Troubleshooting stehen im README in Abschnitt 10.
 
-## 1. Störung auslösen
+Am 13.12.2026 machen wir eine Probestörung. Dabei baut eine Person heimlich einen Fehler ein, und die anderen suchen ihn. Die Felder mit (folgt) füllen wir danach aus. Die Störung, welche die Lehrperson auslöst, protokollieren wir auf die gleiche Weise.
 
-Für das Beispiel wird der Service db absichtlich gestoppt. Die API kann dann nicht mehr auf die Datenbank zugreifen und antwortet mit HTTP 503. Diesen Teil prüft auch der Test T11 im Testkonzept. In diesem Protokoll geht es zusätzlich um die Analyse und die Behebung.
+## 1. Fehlerbild
 
-```bash
-docker compose stop db
-curl -i http://127.0.0.1:8080/api/tickets
-```
+Was sieht man, und seit wann? (folgt)
 
-## 2. Fehleranalyse
+## 2. Vermutungen und Prüfung
+
+Zuerst prüfen wir den Status, die Logs, die Auslastung, die Konfiguration und die Netze:
 
 ```bash
 docker compose ps -a
-docker compose logs --tail=50 api
-docker compose logs --tail=50 db
+docker compose logs --tail=50 web api db
 docker stats --no-stream
+docker compose config -q
+docker network inspect alpineservice_frontend alpineservice_backend --format '{{.Name}}: {{range .Containers}}{{.Name}} {{end}}'
+curl -i http://127.0.0.1:8080/api/health
 ```
 
-Mit diesen Befehlen prüfen wir den Status der Container, die Logs und die Auslastung. Die Ursache ist hier die gestoppte Datenbank.
+| Nr | Vermutung | Prüfung (Befehl) | Ergebnis | Bestätigt |
+|---|---|---|---|---|
+| 1 | (folgt) | (folgt) | (folgt) | (folgt) |
+| 2 | (folgt) | (folgt) | (folgt) | (folgt) |
+| 3 | (folgt) | (folgt) | (folgt) | (folgt) |
 
-## 3. Fehlerbehebung
+Die wichtigsten Ausgaben speichern wir im Ordner `evidence`.
+
+## 3. Ursache
+
+(folgt)
+
+## 4. Behebung
+
+Was wir geändert haben und mit welchem Befehl: (folgt)
+
+## 5. Retest
 
 ```bash
-docker compose start db
 docker compose up -d --wait
-```
-
-Die Datenbank wird wieder gestartet. Danach wartet Docker Compose, bis alle Services healthy sind.
-
-## 4. Funktionskontrolle
-
-```bash
 docker compose ps
 curl -i http://127.0.0.1:8080/api/health
-curl -i http://127.0.0.1:8080/api/tickets
 ./scripts/monitor.sh
+bash scripts/testlauf.sh
 ```
-
-Danach müssen alle drei Services healthy sein, und die API muss mit HTTP 200 antworten. Die Tickets müssen auch noch vorhanden sein.
-
-## 5. Ergebnis
-
-Die Spalte Ist füllen wir aus, sobald wir diese Störung durchgespielt haben.
 
 | Prüfung | Soll | Ist |
 |---|---|---|
-| Datenbank gestoppt | db ist exited | (folgt) |
-| API während der Störung | HTTP 503 | (folgt) |
-| Datenbank wieder gestartet | db ist healthy | (folgt) |
-| API nach der Behebung | HTTP 200 | (folgt) |
+| Alle Services | healthy | (folgt) |
+| API Health | HTTP 200, db ok | (folgt) |
 | Tickets noch vorhanden | ja | (folgt) |
+| Testlauf | 28 OK, 0 FEHLER | (folgt) |
+
+## 6. Angaben
 
 | Angabe | Wert |
 |---|---|
-| Datum | (folgt) |
+| Datum und Uhrzeit | (folgt) |
+| Fehler eingebaut von | (folgt) |
+| Fehler gesucht von | (folgt) |
+| Dauer bis zur Behebung | (folgt) |
 | Git-Commit | (folgt) |
 | Nachweis | (folgt) |

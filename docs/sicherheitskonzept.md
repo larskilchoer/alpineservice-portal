@@ -10,7 +10,7 @@ Nur der Webserver ist über einen Port am Host erreichbar. Er läuft mit nginx u
 
 | Risiko | Massnahme | Wo umgesetzt | Nachweis |
 |---|---|---|---|
-| Unsichere Images | Wir verwenden offizielle Images mit festen Versionen und prüfen sie mit Trivy. | Dockerfiles, compose.yaml | Trivy, Digests im README |
+| Unsichere Images | Wir verwenden offizielle Images mit festen Versionen. postgres ist zusätzlich mit dem Digest festgelegt. Alle Images prüfen wir mit Trivy. | Dockerfiles, compose.yaml | Trivy, Digests im README |
 | Root im Container | web läuft mit uid 101, api mit uid 10001 und db mit uid 70. | Dockerfiles, compose.yaml | T14 |
 | Zu viele Rechte | Alle Container haben `cap_drop: [ALL]` und `no-new-privileges`. | compose.yaml | docker inspect |
 | Dateien im Container verändern | web und api sind schreibgeschützt. Für temporäre Dateien gibt es ein tmpfs unter /tmp. | compose.yaml | Schreibtest |
@@ -24,7 +24,7 @@ Nur der Webserver ist über einen Port am Host erreichbar. Er läuft mit nginx u
 
 ## 3. Images
 
-Für web verwenden wir das Basisimage `ghcr.io/nginx/nginx-unprivileged:1.30.4-alpine`. Damit läuft nginx ohne root. Das Basisimage der API ist `python:3.13-slim`. Die Dateien `.dockerignore` schliessen unnötige Dateien vom Build aus.
+Für web verwenden wir das Basisimage `ghcr.io/nginx/nginx-unprivileged:1.30.4-alpine`. Damit läuft nginx ohne root. Das Basisimage der API ist `python:3.13-slim`. Die Dateien `.dockerignore` schliessen unnötige Dateien vom Build aus. Die Datenbank verwendet das offizielle Image `postgres:17-alpine`. In der `compose.yaml` ist es zusätzlich mit dem Digest festgelegt, da der Tag `17-alpine` auf Docker Hub später auf ein neueres Image zeigen kann.
 
 Die Digests, welche für die Abgabe gelten, stehen im README in Abschnitt 5. Ege hat die Images für seine Tests am 09.12.2026 auf seiner eigenen VM gebaut und geholt. Die Digests auf seiner VM stehen in `evidence/sicherheit_ege.txt`. Sie sind nicht die gleichen wie im README, da Ege die Images selbst gebaut und zu einem anderen Zeitpunkt geholt hat.
 
@@ -62,3 +62,5 @@ Bei web und db hat Trivy kritische Lücken gefunden. Diese haben die höchste Pr
 ## 6. Restrisiken
 
 Das Portal hat kein HTTPS, da es nur lokal in der VM läuft. Für neue Tickets gibt es einen gemeinsamen Token und keine Benutzerkonten. Die Lücken aus dem Trivy-Scan sind noch nicht behoben.
+
+Die API verbindet sich mit dem Datenbankbenutzer `alpine`. Diesen Benutzer erstellt das postgres-Image beim ersten Start mit allen Rechten. Besser wäre ein eigener Benutzer für die API, welcher nur Tickets lesen und erstellen darf. Das haben wir aus Zeitgründen nicht mehr umgesetzt.
