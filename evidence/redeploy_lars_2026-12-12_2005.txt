@@ -1,0 +1,112 @@
+Re-Deploy AlpineService Portal (Wiederholung)
+Datum: 12.12.2026 20:05
+Git-Commit: fb5823c
+
+== 1. Bereinigen: docker compose down -v und Images von web und api loeschen
+postgres:17-alpine bleibt, da auf Docker Hub inzwischen ein neueres Image liegt als im README.
+ Container alpineservice-web-1  Stopping
+ Container alpineservice-web-1  Stopped
+ Container alpineservice-web-1  Removing
+ Container alpineservice-web-1  Removed
+ Container alpineservice-api-1  Stopping
+ Container alpineservice-api-1  Stopped
+ Container alpineservice-api-1  Removing
+ Container alpineservice-api-1  Removed
+ Container alpineservice-db-1  Stopping
+ Container alpineservice-db-1  Stopped
+ Container alpineservice-db-1  Removing
+ Container alpineservice-db-1  Removed
+ Volume alpineservice_db-data  Removing
+ Network alpineservice_frontend  Removing
+ Network alpineservice_backend  Removing
+ Volume alpineservice_db-data  Removed
+ Network alpineservice_frontend  Removed
+ Network alpineservice_backend  Removed
+Untagged: localhost:5000/alpineservice-web:1.0.0
+Deleted: sha256:74bb97a2ba0894c93486e559a50f11a17e4e24a516d09ab12356d48aba1129c7
+Untagged: localhost:5000/alpineservice-api:1.0.0
+Deleted: sha256:075c0c9752cbda1500fd6aa02100b3046cd4d6338d287baa14b02d867db42b28
+keine Images von web und api mehr vorhanden
+
+== 2. Images aus der Registry holen: docker compose pull web api
+ web Pulling 
+ api Pulling 
+ bbce5e9938e7 Pulling fs layer 
+ c604a3a336e7 Pulling fs layer 
+ 0008c346cb55 Pulling fs layer 
+ 0e2840416afa Pulling fs layer 
+ 8cdc2ce84730 Pulling fs layer 
+ bae9da280ff9 Pulling fs layer 
+ 245c884a0e76 Pulling fs layer 
+ b176399a1094 Pulling fs layer 
+ 8cdc2ce84730 Already exists 
+ 61be4cc33368 Download complete 
+ 245c884a0e76 Already exists 
+ bae9da280ff9 Already exists 
+ b176399a1094 Already exists 
+ 83bb20ba2780 Download complete 
+ bbce5e9938e7 Already exists 
+ c604a3a336e7 Already exists 
+ 0008c346cb55 Already exists 
+ 0e2840416afa Already exists 
+ 245c884a0e76 Extracting 1 s
+ b176399a1094 Pull complete 
+ c604a3a336e7 Pull complete 
+ 0008c346cb55 Pull complete 
+ 0e2840416afa Extracting 1 s
+ 245c884a0e76 Pull complete 
+ web Pulled 
+ 8cdc2ce84730 Pull complete 
+ bae9da280ff9 Pull complete 
+ bbce5e9938e7 Pull complete 
+ 0e2840416afa Pull complete 
+ api Pulled 
+
+== 3. Digests nach dem Pull (muessen gleich sein wie im README)
+localhost:5000/alpineservice-web:1.0.0 sha256:09b34ccfe56e031160603d70496775aee46520fc3222df96f9955a073ddebb24
+localhost:5000/alpineservice-api:1.0.0 sha256:4de54b33e777a9c82b8cfb58aa36906e72c8cc722e4316aa20d5ad29a84e22d1
+postgres:17-alpine sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
+
+== 4. Start ohne Build: docker compose up -d --no-build --wait
+ Network alpineservice_backend  Creating
+ Network alpineservice_backend  Created
+ Network alpineservice_frontend  Creating
+ Network alpineservice_frontend  Created
+ Volume alpineservice_db-data  Creating
+ Volume alpineservice_db-data  Created
+ Container alpineservice-db-1  Creating
+ Container alpineservice-db-1  Created
+ Container alpineservice-api-1  Creating
+ Container alpineservice-api-1  Created
+ Container alpineservice-web-1  Creating
+ Container alpineservice-web-1  Created
+ Container alpineservice-db-1  Starting
+ Container alpineservice-db-1  Started
+ Container alpineservice-db-1  Waiting
+ Container alpineservice-db-1  Healthy
+ Container alpineservice-api-1  Starting
+ Container alpineservice-api-1  Started
+ Container alpineservice-api-1  Waiting
+ Container alpineservice-api-1  Healthy
+ Container alpineservice-web-1  Starting
+ Container alpineservice-web-1  Started
+ Container alpineservice-api-1  Waiting
+ Container alpineservice-db-1  Waiting
+ Container alpineservice-web-1  Waiting
+ Container alpineservice-api-1  Healthy
+ Container alpineservice-db-1  Healthy
+ Container alpineservice-web-1  Healthy
+
+== Abnahmetest
+T03 Status:
+SERVICE   STATUS                    PORTS
+api       Up 11 seconds (healthy)   8000/tcp
+db        Up 17 seconds (healthy)   5432/tcp
+web       Up 5 seconds (healthy)    127.0.0.1:8080->8080/tcp
+T05 Health:
+HTTP/1.1 200 OK
+{"status": "ok", "db": "ok"}
+T06 Tickets:
+3 Tickets
+Startseite:
+200
