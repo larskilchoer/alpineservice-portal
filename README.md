@@ -149,7 +149,7 @@ docker compose push
 | python | 3.13-slim | linux/amd64 | `sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7` | - |
 | registry | 2.8.3 | linux/amd64 | `sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373` | - |
 
-Diese Digests gelten für die Abgabe. Ein Image, welches man selbst neu baut, bekommt einen anderen Digest.
+Diese Digests gelten für die Abgabe. Ein Image, welches man selbst neu baut, bekommt einen anderen Digest. Das Image postgres geben wir in der `compose.yaml` nur mit dem Tag `17-alpine` an. Am 12.12.2026 zeigte dieser Tag auf Docker Hub bereits auf einen anderen Digest als in der Tabelle. Wer das Projekt neu installiert, bekommt deshalb ein anderes postgres-Image.
 
 ---
 

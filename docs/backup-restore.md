@@ -41,4 +41,4 @@ docker compose exec -T db psql -U alpine -d alpineservice_restore -t -A -c "SELE
 
 ## 4. Ergebnis
 
-Gian hat den Test am 06.12.2026 zum ersten Mal gemacht. Damals waren 3 Tickets in der Datenbank `alpineservice` und nach dem Restore auch 3 in `alpineservice_restore` (`evidence/backup-restore_gian.txt`). Im automatischen Testlauf vom 09.12.2026 waren es 7 Tickets in beiden Datenbanken (`evidence/testlauf_2026-12-09_1023.txt`). Der Test T13 ist damit bestanden.
+Gian hat den Test am 06.12.2026 zum ersten Mal gemacht. Damals waren 3 Tickets in der Datenbank `alpineservice` und nach dem Restore auch 3 in `alpineservice_restore` (`evidence/backup-restore_gian.txt`). Im automatischen Testlauf vom 09.12.2026 waren es 7 Tickets in beiden Datenbanken (`evidence/testlauf_2026-12-09_1023.txt`) und im letzten Testlauf vom 12.12.2026 waren es 6 (`evidence/testlauf_2026-12-12_1958.txt`). Die Anzahl ändert sich, da bei jedem Testlauf ein Ticket dazukommt und die Datenbank beim Re-Deploy geleert wird. Der Test T13 ist damit bestanden.
