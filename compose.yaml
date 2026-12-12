@@ -74,7 +74,7 @@ services:
 
   # PostgreSQL-Datenbank
   db:
-    image: postgres:17-alpine
+    image: postgres:17-alpine@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0 # Digest, damit immer dasselbe Image geholt wird
     user: postgres # Container läuft nicht als root
     environment:
       POSTGRES_DB: alpineservice
