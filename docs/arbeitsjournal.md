@@ -47,3 +47,19 @@ Die Zeiten sind ungefähr und zeigen, wie lange die einzelnen Personen bis jetzt
 | Rodney | ca. 1h 45min | 0 | 0 |
 
 *Stand der Commit-Zahlen: 09.12.2026, 14:05 Uhr.*
+## 5. Weitere Arbeitszeiten
+
+| Datum | Person | Zeit | Was gemacht wurde |
+|---|---|---:|---|
+| 09.12.2026 | Yemmi | ca. 45 min | Dem Team bei kleineren Sachen geholfen und das Projekt verbessert |
+| 10.12.2026 | Yemmi | ca. 45 min | Anderen geholfen und Probleme im Projekt gelöst |
+| 11.12.2026 | Yemmi | ca. 45 min | Beim Projekt mitgeholfen und an der Präsentation gearbeitet |
+| 12.12.2026 | Yemmi | ca. 45 min | Das Projekt überprüft und dem Team geholfen |
+| 11.12.2026 | Rodney | ca. 1h | PowerPoint-Präsentation vorbereitet |
+| 13.12.2026 | Yemmi | ca. 20 min (geplant) | Alles nochmals überprüfen |
+
+## 6. Aktueller Stand
+
+Ich habe dem Team bei kleineren Aufgaben geholfen, das Projekt verbessert und anderen geholfen, Probleme zu lösen. Ausserdem habe ich bei der Vorbereitung der Präsentation mitgearbeitet.
+
+Die Präsentation wird zusammen mit Rodney vorbereitet. Vor der Abgabe wollen wir nochmals alles überprüfen.
