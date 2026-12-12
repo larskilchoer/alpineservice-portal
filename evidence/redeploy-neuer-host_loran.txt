@@ -1,0 +1,10 @@
+=== T19 Neuer Host - Loran
+Sa 12 Dez 2026 18:08:20 CET
+vmUbuntu01
+4b6b149 Merge pull request #11 from larskilchoer/feature/rodney
+NAME                  IMAGE                                                                     COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+alpineservice-api-1   sha256:632775bf5a73fe3afd8e74e119c3db1495da30de0ea555b1f4ec0f635697e021   "python app.py"          api       3 days ago           Up 11 minutes (healthy)       8000/tcp
+alpineservice-db-1    postgres:17-alpine                                                        "docker-entrypoint.s…"   db        About a minute ago   Up About a minute (healthy)   5432/tcp
+alpineservice-web-1   sha256:cfdb69360caca14f8dc2f8b2d3c44a1a6adfde906b5b1956ebcfcc12c9f89082   "/docker-entrypoint.…"   web       3 days ago           Up 11 minutes (healthy)       127.0.0.1:8080->8080/tcp
+{"status": "ok", "db": "ok"}
+Tickets: HTTP 200

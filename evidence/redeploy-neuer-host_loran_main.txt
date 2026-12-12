@@ -1,0 +1,58 @@
+AlpineService Portal - T19 Neuer Host mit aktuellem main
+
+Datum und Uhrzeit:
+So 13 Dez 2026 00:00:12 CET
+
+Hostname:
+vmUbuntu01
+
+Git-Branch:
+main
+
+Git-Commit:
+689c071 test: alle Tests auf 13a3fb9 wiederholt
+
+Docker Compose Status:
+NAME                      IMAGE                                                                                        COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+alpineservice-t19-api-1   localhost:5000/alpineservice-api:1.0.0                                                       "python app.py"          api       About a minute ago   Up About a minute (healthy)   8000/tcp
+alpineservice-t19-db-1    postgres:17-alpine@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0   "docker-entrypoint.s…"   db        About a minute ago   Up About a minute (healthy)   5432/tcp
+alpineservice-t19-web-1   localhost:5000/alpineservice-web:1.0.0                                                       "/docker-entrypoint.…"   web       About a minute ago   Up About a minute (healthy)   127.0.0.1:8080->8080/tcp
+
+Exakte Erstellungszeiten:
+/alpineservice-t19-api-1 | Created: 2026-12-12T22:58:30.427442582Z
+/alpineservice-t19-db-1 | Created: 2026-12-12T22:58:30.184604651Z
+/alpineservice-t19-web-1 | Created: 2026-12-12T22:58:30.576192045Z
+
+Docker Volumes:
+DRIVER    VOLUME NAME
+local     alpineservice-t19_db-data
+local     alpineservice_db-data
+
+API Healthcheck:
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 12 Dec 2026 23:00:13 GMT
+Content-Type: application/json
+Content-Length: 28
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"status": "ok", "db": "ok"}
+Tickets:
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 12 Dec 2026 23:00:13 GMT
+Content-Type: application/json
+Content-Length: 555
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+[{"id": 1, "titel": "Drucker im B\u00fcro 2 druckt nicht", "beschreibung": "Der Drucker funktioniert nicht.", "status": "offen", "erstellt_am": "2026-12-12T22:58:37.626293+00:00"}, {"id": 2, "titel": "Laptop f\u00fcr neuen Mitarbeiter einrichten", "beschreibung": "Ein neuer Laptop wird ben\u00f6tigt.", "status": "offen", "erstellt_am": "2026-12-12T22:58:37.626293+00:00"}, {"id": 3, "titel": "VPN-Zugang f\u00fcr Homeoffice", "beschreibung": "Der VPN-Zugang wurde eingerichtet.", "status": "erledigt", "erstellt_am": "2026-12-12T22:58:37.626293+00:00"}]
+Hinweis:
+Der Test wurde mit -p alpineservice-t19 isoliert durchgeführt. Das bestehende Volume alpineservice_db-data blieb erhalten.

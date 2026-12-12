@@ -1,0 +1,56 @@
+AlpineService Portal - T19 Neuer Host (Wiederholung)
+
+Datum und Uhrzeit:
+Sa 12 Dez 2026 23:15:55 CET
+
+Hostname:
+vmUbuntu01
+
+Git-Branch:
+feature/loran
+
+Git-Commit:
+a59b803 test: T19 Neuer Host mit git clone und README geprüft
+
+Docker Compose Projekt:
+NAME                      IMAGE                                    COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+alpineservice-t19-api-1   localhost:5000/alpineservice-api:1.0.0   "python app.py"          api       2 minutes ago   Up 2 minutes (healthy)   8000/tcp
+alpineservice-t19-db-1    postgres:17-alpine                       "docker-entrypoint.s…"   db        2 minutes ago   Up 2 minutes (healthy)   5432/tcp
+alpineservice-t19-web-1   localhost:5000/alpineservice-web:1.0.0   "/docker-entrypoint.…"   web       2 minutes ago   Up 2 minutes (healthy)   127.0.0.1:8080->8080/tcp
+
+Exakte Erstellungszeiten der Container:
+/alpineservice-t19-api-1 | Created: 2026-12-12T22:13:11.604627347Z
+/alpineservice-t19-db-1 | Created: 2026-12-12T22:13:11.398154662Z
+/alpineservice-t19-web-1 | Created: 2026-12-12T22:13:11.759807378Z
+
+Docker Volumes:
+DRIVER    VOLUME NAME
+local     alpineservice-t19_db-data
+local     alpineservice_db-data
+
+API Healthcheck:
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 12 Dec 2026 22:15:56 GMT
+Content-Type: application/json
+Content-Length: 28
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"status": "ok", "db": "ok"}
+Tickets:
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 12 Dec 2026 22:15:56 GMT
+Content-Type: application/json
+Content-Length: 555
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+[{"id": 1, "titel": "Drucker im B\u00fcro 2 druckt nicht", "beschreibung": "Der Drucker funktioniert nicht.", "status": "offen", "erstellt_am": "2026-12-12T22:13:17.936965+00:00"}, {"id": 2, "titel": "Laptop f\u00fcr neuen Mitarbeiter einrichten", "beschreibung": "Ein neuer Laptop wird ben\u00f6tigt.", "status": "offen", "erstellt_am": "2026-12-12T22:13:17.936965+00:00"}, {"id": 3, "titel": "VPN-Zugang f\u00fcr Homeoffice", "beschreibung": "Der VPN-Zugang wurde eingerichtet.", "status": "erledigt", "erstellt_am": "2026-12-12T22:13:17.936965+00:00"}]
