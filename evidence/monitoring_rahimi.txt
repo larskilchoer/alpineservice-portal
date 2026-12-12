@@ -1,0 +1,104 @@
+=== Monitoring-Nachweis - Rahimi ===
+Wed Dec  9 12:06:48 PM CET 2026
+m169-ubuntu-docker
+6b45712
+
+=== AlpineService Portal - Monitoring ===
+Wed Dec  9 12:06:48 PM CET 2026
+
+=== Containerstatus ===
+NAME                  IMAGE                                    COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+alpineservice-api-1   localhost:5000/alpineservice-api:1.0.0   "python app.py"          api       10 minutes ago   Up 10 minutes (healthy)   8000/tcp
+alpineservice-db-1    postgres:17-alpine                       "docker-entrypoint.s…"   db        10 minutes ago   Up 10 minutes (healthy)   5432/tcp
+alpineservice-web-1   localhost:5000/alpineservice-web:1.0.0   "/docker-entrypoint.…"   web       10 minutes ago   Up 10 minutes (healthy)   127.0.0.1:8080->8080/tcp
+
+=== Ressourcennutzung ===
+CONTAINER ID   NAME                  CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+ce5d7949636d   alpineservice-web-1   2.20%     5.246MiB / 64MiB    8.20%     6.03kB / 1.52kB   0B / 0B          5
+11a917de58d9   alpineservice-api-1   0.01%     26.27MiB / 128MiB   20.53%    70.1kB / 47.4kB   152kB / 0B       1
+8a00409b6afc   alpineservice-db-1    0.00%     26.34MiB / 512MiB   5.14%     55.9kB / 55.8kB   4.1kB / 54.5MB   6
+
+=== Letzte Logmeldungen ===
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:02:18 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:02:33 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:02:48 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:03:03 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:03:18 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [09/Dec/2026:11:03:32 +0000] "GET /api/health HTTP/1.1" 200 28 "-" "curl/8.5.0" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:03:33 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:03:49 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:04:04 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:04:19 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:04:34 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:04:49 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:05:04 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+db-1   | waiting for server to shut down....2026-12-09 10:56:32.151 UTC [28] LOG:  received fast shutdown request
+db-1   | 2026-12-09 10:56:32.152 UTC [28] LOG:  aborting any active transactions
+db-1   | 2026-12-09 10:56:32.153 UTC [28] LOG:  background worker "logical replication launcher" (PID 34) exited with exit code 1
+db-1   | 2026-12-09 10:56:32.154 UTC [29] LOG:  shutting down
+db-1   | 2026-12-09 10:56:32.155 UTC [29] LOG:  checkpoint starting: shutdown immediate
+db-1   | 2026-12-09 10:56:32.210 UTC [29] LOG:  checkpoint complete: wrote 945 buffers (5.8%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.052 s, sync=0.002 s, total=0.056 s; sync files=306, longest=0.001 s, average=0.001 s; distance=4364 kB, estimate=4364 kB; lsn=0/19491D0, redo lsn=0/19491D0
+db-1   | 2026-12-09 10:56:32.213 UTC [28] LOG:  database system is shut down
+db-1   |  done
+db-1   | server stopped
+db-1   |
+db-1   | PostgreSQL init process complete; ready for start up.
+db-1   |
+db-1   | 2026-12-09 10:56:32.312 UTC [1] LOG:  starting PostgreSQL 17.12 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1   | 2026-12-09 10:56:32.312 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1   | 2026-12-09 10:56:32.312 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1   | 2026-12-09 10:56:32.314 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+db-1   | 2026-12-09 10:56:32.317 UTC [46] LOG:  database system was shut down at 2026-12-09 10:56:32 UTC
+db-1   | 2026-12-09 10:56:32.322 UTC [1] LOG:  database system is ready to accept connections
+db-1   | 2026-12-09 11:01:32.380 UTC [44] LOG:  checkpoint starting: time
+db-1   | 2026-12-09 11:01:36.800 UTC [44] LOG:  checkpoint complete: wrote 47 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.417 s, sync=0.001 s, total=4.421 s; sync files=13, longest=0.001 s, average=0.001 s; distance=269 kB, estimate=269 kB; lsn=0/198C968, redo lsn=0/198C910
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:02:05] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:02:20] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:02:35] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:02:51] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:03:06] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:03:21] "GET /api/health HTTP/1.1" 200 -
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:05:20 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:05:35 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:05:50 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:06:05 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:06:20 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:06:35 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [09/Dec/2026:11:06:50 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+api-1  | 172.19.0.3 - - [09/Dec/2026 11:03:32] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:03:37] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:03:52] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:04:07] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:04:23] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:04:38] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:04:53] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:05:09] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:05:24] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:05:39] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:05:55] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:06:10] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:06:25] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [09/Dec/2026 11:06:41] "GET /api/health HTTP/1.1" 200 -
+
+=== API-Healthcheck ===
+{"status": "ok", "db": "ok"}
+API erreichbar
+=== Monitoring abgeschlossen ===
+
+Monitoring Exit-Code: 0
+=== HTTP-Healthcheck ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    28  100    28    0     0   3469      0 --:--:-- --:--:-- --:--:--  3500
+HTTP/1.1 200 OK
+Server: nginx
+Date: Wed, 09 Dec 2026 11:06:50 GMT
+Content-Type: application/json
+Content-Length: 28
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"status": "ok", "db": "ok"}
