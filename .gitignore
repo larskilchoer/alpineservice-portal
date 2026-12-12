@@ -13,6 +13,3 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
-
-# Abgabe-Datei wird separat abgegeben
-*.bundle

@@ -38,8 +38,6 @@ TOKEN=$(cat secrets/api_token.txt)
 | T22 | Sicherheit / Secrets | `docker compose exec web test -s /run/secrets/api_token` | schlägt fehl, da web keinen Zugriff auf den Token hat | schlägt fehl, Exit-Code 1 | ja | evidence/testlauf_2026-12-09_1023.txt |
 | T23 | Sicherheit / Git | `git ls-files \| grep '^secrets/'` | keine Ausgabe, die Secrets sind nicht im Repo | keine Ausgabe | ja | evidence/testlauf_2026-12-09_1023.txt |
 
-Die weiteren Testfälle von Loran (API), Gian (Persistenz) und Ege (Sicherheit) werden noch ergänzt.
-
 ## Gefundene Fehler und Massnahmen
 
 Beim ersten Testlauf am 08.12.2026 gab es 3 FEHLER (evidence/testlauf_2026-12-08_1918.txt). Nach der ersten Korrektur gab es beim zweiten Testlauf noch 1 FEHLER (evidence/testlauf_2026-12-08_1935.txt). Nach der Korrektur von Loran gab es beim dritten Testlauf am 09.12.2026 keinen FEHLER mehr, alle 28 Prüfungen waren OK (evidence/testlauf_2026-12-09_1023.txt).

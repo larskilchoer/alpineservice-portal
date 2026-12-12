@@ -4,8 +4,6 @@ Dieses Projekt ist unsere LB3 im Modul 169 (Services mit Containern bereitstelle
 
 Das AlpineService Portal ist eine kleine Serviceplattform für ein KMU, welche lokal mit Containern betrieben wird. Die Mitarbeitenden sehen darin ihre Service-Tickets, zum Beispiel "Drucker defekt", und können auch neue Tickets erfassen. Die Lösung besteht aus einem Webserver mit Reverse Proxy, einer API und einer Datenbank. Alle drei Services werden mit Docker Compose bereitgestellt.
 
-Hinweis: Das README ist noch nicht fertig. Die Abschnitte mit (folgt) werden von den zuständigen Personen ergänzt.
-
 ---
 
 ## 1. Architektur
@@ -214,13 +212,12 @@ Weitere Informationen: [Störungsprotokoll](docs/stoerungsprotokoll.md).
 
 | Person | Rolle |
 |---|---|
-| Lars | Projektleitung, Git, compose.yaml, Registry und Re-Deploy, README, Testkonzept |
+| Lars | Projektleitung, Git, compose.yaml, Registry und Re-Deploy, README, Testkonzept, Demo-Video |
 | Loran | API-Service, API-Tests |
 | Gian | Datenbank, Persistenz, Backup und Restore |
 | Ege | Webserver und Reverse Proxy, Sicherheitskonzept, Sicherheitstests |
 | Rahimi | Netzwerkschema, Monitoring, Ressourcen, Betrieb, Troubleshooting |
 | Yemmi | Präsentation, Arbeitsjournal |
-| Rodney | Präsentation, Demo-Ablauf, Fachfragen |
+| Rodney | Präsentation, Vortrag Tests und Fazit |
 
 Das Arbeitsjournal ist in [docs/arbeitsjournal.md](docs/arbeitsjournal.md).
-
