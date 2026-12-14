@@ -2,7 +2,7 @@
 
 Dieses Protokoll hat Rahimi vorbereitet. Es zeigt, wie wir bei einer Störung vorgehen. Die allgemeinen Schritte für das Troubleshooting stehen im README in Abschnitt 10.
 
-Am 13.12.2026 machen wir eine Probestörung. Dabei baut eine Person heimlich einen Fehler ein, und die anderen suchen ihn. Die Felder mit (folgt) füllen wir danach aus. Die Störung, welche die Lehrperson auslöst, protokollieren wir auf die gleiche Weise.
+Laut der Rückmeldung der Lehrperson vom 14.12.2026 ist keine eigene Störung nötig. Die geplante Probestörung vom 13.12.2026 fand nicht statt. Dieses Protokoll ist eine Vorlage, welche wir bei einer Störung im Betrieb ausfüllen. Bis dahin bleiben die Felder mit (folgt) leer.
 
 ## 1. Fehlerbild
 
