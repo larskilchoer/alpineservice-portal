@@ -58,3 +58,72 @@ Rahimi hat die Tests am 09.12.2026 auf seiner VM (`m169-ubuntu-docker`) mit dem 
 | T17 | Ressourcenlimits sichtbar | web: 64 MiB, api: 128 MiB, db: 512 MiB | ja |
 
 Das Monitoring-Skript lief ohne Fehler durch (Exit-Code 0). Die Ausgaben stehen in `evidence/monitoring_rahimi.txt`. Die Prüfung der Benutzer-IDs (web 101, api 10001, db 70) steht in `evidence/uid-pruefung_rahimi.txt`.
+
+## 6. Erneute Netzwerk- und Monitoring-Prüfung
+
+Am 14.12.2026 hat Rahimi die Netzwerkverbindungen
+und das Monitoring auf seiner eigenen Ubuntu-VM
+(m169-ubuntu-docker) erneut geprüft.
+
+Git-Stand: f905970
+
+### Netzwerkprüfung
+
+| Prüfung | Ergebnis |
+|---|---|
+| Frontend-Netzwerk | web und api |
+| Backend-Netzwerk | api und db |
+| Backend internal | true |
+| DNS web zu api | erfolgreich |
+| DNS web zu db | nicht auflösbar, erwartet |
+| DNS api zu db | erfolgreich |
+| HTTP web zu api | status ok, db ok |
+| API-Healthcheck | HTTP 200 |
+
+Die Netzwerkzuordnung entspricht dem logischen
+Netzwerkschema. Die Container-IP-Adressen können
+sich ändern. Deshalb werden die Servicenamen
+für die Kommunikation verwendet.
+
+### Monitoring
+
+| Service | Status | RAM gemessen | RAM-Limit | CPU gemessen |
+|---|---|---|---|---|
+| web | healthy | 14.01 MiB | 64 MiB | 0.00 % |
+| api | healthy | 57.21 MiB | 128 MiB | 0.03 % |
+| db | healthy | 50.80 MiB | 512 MiB | 0.01 % |
+
+Der gemessene RAM-Verbrauch betrug insgesamt
+122.02 MiB bei einem Gesamtlimit von 704 MiB.
+
+Die Compose-Konfiguration war gültig.
+Das Monitoring-Skript wurde mit Exit-Code 0
+abgeschlossen. Der API-Healthcheck lieferte
+HTTP 200 mit status ok und db ok.
+
+Es handelt sich um eine Momentaufnahme,
+nicht um einen Lasttest.
+
+### Testumgebung und Image-Digests
+
+Die empfohlene VM hat 2 vCPU und 4 GB RAM.
+Die Ziel-VM von Lars hat gemäss Präsentation
+4 vCPU und 8 GB RAM.
+
+Die lokalen Images von web und api tragen
+den Tag 1.0.0, ihre RepoDigests unterscheiden
+sich jedoch von den im README dokumentierten
+Digests.
+
+Der PostgreSQL-RepoDigest stimmt mit der
+Compose-Konfiguration überein.
+
+Die Ergebnisse gelten deshalb für die lokal
+laufenden Images auf der VM von Rahimi.
+Die vollständige Übereinstimmung mit den
+Referenzimages von Lars ist nicht nachgewiesen.
+
+### Nachweise
+
+- [Netzwerkprüfung vom 14.12.2026](../evidence/netzwerkpruefung_rahimi_2026-12-14.txt)
+- [Monitoring vom 14.12.2026](../evidence/monitoring_rahimi_2026-12-14.txt)

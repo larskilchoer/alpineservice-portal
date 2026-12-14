@@ -1,0 +1,111 @@
+=== Monitoring-Nachweis - Nar Ahmad Rahimi ===
+Mon Dec 14 10:05:26 AM CET 2026
+m169-ubuntu-docker
+
+=== Git-Commit ===
+f905970
+
+=== Compose-Konfiguration ===
+Exit-Code: 0
+
+=== Konfigurierte Images ===
+postgres:17-alpine@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0
+localhost:5000/alpineservice-web:1.0.0
+localhost:5000/alpineservice-api:1.0.0
+
+=== Laufende Container und Images ===
+CONTAINER             REPOSITORY                         TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+alpineservice-api-1   localhost:5000/alpineservice-api   1.0.0               linux/amd64         087849e940b4        196MB               4 days ago
+alpineservice-db-1    postgres                           17-alpine           linux/amd64         cc4e2396139b        439MB               6 days ago
+alpineservice-web-1   localhost:5000/alpineservice-web   1.0.0               linux/amd64         188d26d3b868        90MB                4 days ago
+
+=== Image-Digests der Container ===
+Service: web
+["localhost:5000/alpineservice-web@sha256:188d26d3b8686c2d68885627654e76bcbb3b21526abf2ad09cdd8fefe7ba7a5f"]
+Service: api
+["localhost:5000/alpineservice-api@sha256:087849e940b43189c179d65512954a1403d8e4bc5d20ee41fdf57bec58fadba4"]
+Service: db
+["postgres@sha256:cc4e2396139bef278ab10859a6c70354cdf388d845381a01ca0aadce12f104c0"]
+
+=== Monitoring ===
+=== AlpineService Portal - Monitoring ===
+Mon Dec 14 10:05:27 AM CET 2026
+
+=== Containerstatus ===
+NAME                  IMAGE                                    COMMAND                  SERVICE   CREATED      STATUS                       PORTS
+alpineservice-api-1   localhost:5000/alpineservice-api:1.0.0   "python app.py"          api       4 days ago   Up About an hour (healthy)   8000/tcp
+alpineservice-db-1    postgres:17-alpine                       "docker-entrypoint.s…"   db        4 days ago   Up About an hour (healthy)   5432/tcp
+alpineservice-web-1   localhost:5000/alpineservice-web:1.0.0   "/docker-entrypoint.…"   web       4 days ago   Up About an hour (healthy)   127.0.0.1:8080->8080/tcp
+
+=== Ressourcennutzung ===
+CONTAINER ID   NAME                  CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O        PIDS
+ce5d7949636d   alpineservice-web-1   0.00%     14.01MiB / 64MiB    21.89%    13.5kB / 2.04kB   9.94MB / 0B      5
+11a917de58d9   alpineservice-api-1   0.03%     57.21MiB / 128MiB   44.70%    446kB / 353kB     39.3MB / 0B      1
+8a00409b6afc   alpineservice-db-1    0.01%     50.8MiB / 512MiB    9.92%     363kB / 420kB     34.6MB / 307kB   6
+
+=== Letzte Logmeldungen ===
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:00:42 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:00:57 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:01:13 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 172.19.0.1 - - [14/Dec/2026:09:01:25 +0000] "GET /api/health HTTP/1.1" 200 28 "-" "curl/8.5.0" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:01:28 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:01:43 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:01:58 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:02:13 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:02:28 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:02:43 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:02:59 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:03:14 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:03:30 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:03:45 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:04:00 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:04:15 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:04:30 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:04:45 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:05:00 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+web-1  | 127.0.0.1 - - [14/Dec/2026:09:05:16 +0000] "GET / HTTP/1.1" 200 5439 "-" "Wget" "-"
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:00:50] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:01:07] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:01:23] "GET /api/health HTTP/1.1" 200 -
+api-1  | 172.19.0.3 - - [14/Dec/2026 09:01:25] "GET /api/health HTTP/1.1" 200 -
+api-1  | 172.19.0.3 - - [14/Dec/2026 09:01:25] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:01:39] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:01:54] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:02:10] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:02:25] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:02:40] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:02:56] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:03:13] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:03:29] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:03:45] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:04:00] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:04:16] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:04:31] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:04:47] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:05:03] "GET /api/health HTTP/1.1" 200 -
+api-1  | 127.0.0.1 - - [14/Dec/2026 09:05:19] "GET /api/health HTTP/1.1" 200 -
+db-1   | 2026-12-13 20:18:55.236 UTC [1] LOG:  background worker "logical replication launcher" (PID 19) exited with exit code 1
+db-1   | 2026-12-13 20:18:55.240 UTC [14] LOG:  shutting down
+db-1   | 2026-12-13 20:18:55.242 UTC [14] LOG:  checkpoint starting: shutdown immediate
+db-1   | 2026-12-13 20:18:55.252 UTC [14] LOG:  checkpoint complete: wrote 0 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.012 s; sync files=0, longest=0.000 s, average=0.000 s; distance=0 kB, estimate=0 kB; lsn=0/198CEE8, redo lsn=0/198CEE8
+db-1   | 2026-12-13 20:18:55.264 UTC [1] LOG:  database system is shut down
+
+=== API-Healthcheck ===
+{"status": "ok", "db": "ok"}
+API erreichbar
+=== Monitoring abgeschlossen ===
+Monitoring Exit-Code: 0
+
+=== HTTP-Healthcheck ===
+HTTP/1.1 200 OK
+Server: nginx
+Date: Mon, 14 Dec 2026 09:05:31 GMT
+Content-Type: application/json
+Content-Length: 28
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'
+
+{"status": "ok", "db": "ok"}
