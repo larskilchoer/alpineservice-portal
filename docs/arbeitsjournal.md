@@ -18,7 +18,7 @@ Die Rollen und die Dateien pro Person stehen im README in Abschnitt 11.
 | Di 08.12.2026 | Frist der Teile und Besprechung des Zwischenstands |
 | Mi 09.12. bis Fr 11.12.2026 | Integration der Teile |
 | Sa 12.12.2026 | Tests und Zusammenführen der Branches |
-| So 13.12.2026 | Probestörung und Probe 1 der Präsentation |
+| So 13.12.2026 | Probestörung und Probe 1 der Präsentation. Dieser Termin fand nicht statt. |
 | Mo 14.12.2026 | Endkontrolle und Probe 2 der Präsentation |
 | Di 15.12.2026 | Abgabe bis spätestens 17:00 |
 
@@ -33,15 +33,15 @@ Die Rollen und die Dateien pro Person stehen im README in Abschnitt 11.
 
 | Person | Zeit total | Fachliche Commits | Merge-Commits |
 |---|---|---|---|
-| Lars | ca. 8 h 45 min | 17 | 10 |
-| Loran | ca. 10 h 45 min | 3 | 0 |
+| Lars | ca. 14 h 15 min | 27 | 13 |
+| Loran | ca. 13 h 45 min | 6 | 0 |
 | Gian | ca. 20 h 15 min | 4 | 0 |
 | Ege | ca. 7 h 15 min | 7 | 0 |
 | Rahimi | ca. 7 h 45 min | 8 | 2 |
 | Yemmi | ca. 4 h 45 min | 3 | 0 |
 | Rodney | ca. 3 h | 2 | 0 |
 
-Die Zahl der Commits ist auf dem Stand vom 12.12.2026, 16:30 Uhr, inklusive der Branches, welche noch nicht gemergt sind. Am 14.12.2026 werden alle Commits nochmals gezählt und diese Tabelle nachgeführt.
+Die Zahl der Commits ist auf dem Stand vom 14.12.2026, 10:00 Uhr, und wurde mit `git shortlog -sn --all` gezählt. Lars erscheint dabei unter zwei Namen, als "Lars Kilchoer" für Commits aus der VM und als "Lars Kilchör" für Commits über GitHub. Die Commits und Merges vom 14.12.2026 werden nach dem Merge nachgetragen.
 
 ## 5. Arbeitszeiten pro Person
 
@@ -53,9 +53,12 @@ Die Zahl der Commits ist auf dem Stand vom 12.12.2026, 16:30 Uhr, inklusive der 
 | Di 08.12. | 18:30 bis 21:00 | 2 h 30 min | Zwischenstand besprochen, Pull Requests #1 bis #4 gemergt, Commits und Platzhalter geprüft, lokale Registry eingerichtet und getestet, erster Testlauf, Digests der Basisimages im README eingetragen, Struktur der Präsentation festgelegt | `e74de88` `3e752e5` `aa0d187` `bf02cb2` `dc2d389` `db1cb89`, Merges: `81b278e` `85b41e9` `0656c77` `4374965` `87e859a` |
 | Mi 09.12. | 10:00 bis 11:00 | 1 h | Branches geprüft, Pull Requests #5 bis #7 gemergt, Testlauf mit 28 OK, Images in die Registry gepusht, Digests im README eingetragen, Testkonzept nachgetragen, Tests T04 und T18 durchgeführt | `286a04b` `b83d5c8` `a3a759c` `fd2d386` `9b16a24` `6b45712`, Merges: `01d3f08` `77982dc` `7c7ab9a` |
 | Mi 09.12. | 13:30 bis 14:15 | 45 min | Abgaben von Ege und Rahimi entgegengenommen, Arbeitszeiten gesammelt und mit den Commits abgeglichen | keine |
-| Sa 12.12. | in der Schule | 1 h | Entwurf der PowerPoint erstellt, Aufträge für Yemmi und Rodney erstellt | keine |
-| Sa 12.12. | am Nachmittag | 1 h | Branches geprüft, Pull Requests #8 und #9 gemergt, Arbeitsjournal ergänzt | Merges: `241311f` `539d4b7` |
-| Total | | 8 h 45 min | | 17 fachlich und 10 Merges |
+| Sa 12.12. | 12:00 bis 13:00 | 1 h | In der Schule den Entwurf der PowerPoint und die Aufträge für Yemmi und Rodney erstellt | keine |
+| Sa 12.12. | 16:00 bis 21:15 | 5 h 15 min | Pull Requests #8 bis #11 gemergt, Arbeitsjournal ergänzt, Demo-Video aufgenommen, PowerPoint überarbeitet, Texte im Repo vereinheitlicht, alle Tests wiederholt, das Projekt nach den Bewertungskriterien geprüft, postgres mit dem Digest festgelegt, das Testskript verbessert und die Doku angepasst | `29c4e67` `681631f` `4dd56cc` `fb5823c` `007b131` `d2b744c` `13a3fb9` `d053578` `689c071`, Merges: `241311f` `539d4b7` `d3833d8` `4b6b149` |
+| Sa 12.12. | 23:45 bis 00:30 | 45 min | T19 von Loran geprüft, Pull Request #12 gemergt, T19 im Testkonzept eingetragen und die Branches nachgeführt | `f905970`, Merge: `9591c92` |
+| So 13.12. | 16:15 bis 16:45 | 30 min | Sprechzeiten pro Folie festgelegt und eine Frage zur Störung an die Lehrperson vorbereitet | keine |
+| Mo 14.12. | ab 09:30 | (folgt) | Fazit und Arbeitsjournal vorbereitet | (folgt) |
+| Total | | 14 h 15 min ohne Mo 14.12. | | 27 fachlich und 13 Merges |
 
 ### Loran
 
@@ -64,7 +67,10 @@ Die Zahl der Commits ist auf dem Stand vom 12.12.2026, 16:30 Uhr, inklusive der 
 | Sa 05.12. | 12:45 bis 15:00 | 2 h 15 min | Gemeinsamer Start | keine |
 | So 06.12. | 19:00 bis 23:00 | 4 h | Python-API erstellt und die Schnittstelle im README dokumentiert (Pull Request #4) | `06c0aca` `5bb249e` |
 | Di 08.12. | 18:00 bis 22:30 | 4 h 30 min | Zwischenstand besprochen, Healthcheck korrigiert, API-Tests durchgeführt und dokumentiert (Pull Request #5) | `d2a022b` |
-| Total | | 10 h 45 min | | 3 |
+| Sa 12.12. | 17:30 bis 18:10 | 45 min | Installation nach dem README auf einem neuen Host getestet und dokumentiert (T19) | `a59b803` |
+| Sa 12.12. | 21:00 bis 23:20 | 2 h 15 min | T19 auf einem neuen Git-Clone wiederholt, die Container neu erstellt, den Healthcheck und die Tickets geprüft und den Nachweis hochgeladen | `4f415a6` |
+| So 13.12. | nicht angegeben | nicht angegeben | T19 mit dem aktuellen Stand von main wiederholt (Pull Request #12). Der Commit ist von 00:10 Uhr. | `b682a85` |
+| Total | | 13 h 45 min | | 6 |
 
 ### Gian
 
@@ -110,7 +116,8 @@ Diese Zeiten sind aus den Commit-Zeiten abgeleitet. Rahimi muss sie noch bestät
 | Do 10.12. | nicht angegeben | ca. 45 min | Anderen geholfen und Probleme im Projekt gelöst | keine |
 | Fr 11.12. | nicht angegeben | ca. 45 min | Beim Projekt mitgeholfen und an der Präsentation gearbeitet | keine |
 | Sa 12.12. | nicht angegeben | ca. 45 min | Das Projekt überprüft, dem Team geholfen und das Arbeitsjournal erstellt | `21c9ce3` `0d4fb27` `3ff492c` |
-| Total | | 4 h 45 min | | 3 |
+| Mo 14.12. | nicht angegeben | nicht angegeben | Arbeitsjournal bis zum 14.12. nachgeführt und hochgeladen | (folgt) |
+| Total | | 4 h 45 min ohne Mo 14.12. | | 3 |
 
 ### Rodney
 
@@ -120,7 +127,8 @@ Diese Zeiten sind aus den Commit-Zeiten abgeleitet. Rahimi muss sie noch bestät
 | Di 08.12. | 18:30 bis 20:00 | 1 h 30 min | Zwischenstand besprochen | keine |
 | Fr 11.12. | nicht angegeben | ca. 1 h | PowerPoint-Präsentation vorbereitet | keine |
 | Sa 12.12. | 13:08 bis 13:22 | ca. 15 min | PowerPoint im Ordner praesentation hochgeladen. Die Zeit ist aus den Commit-Zeiten abgeleitet. | `7bde612` `790a748` |
-| Total | | 3 h | | 2 |
+| Mo 14.12. | nicht angegeben | nicht angegeben | PowerPoint mit dem ergänzten Fazit auf Folie 15 hochgeladen | (folgt) |
+| Total | | 3 h ohne Mo 14.12. | | 2 |
 
 ## 6. Entscheidungen
 
@@ -132,4 +140,5 @@ Diese Zeiten sind aus den Commit-Zeiten abgeleitet. Rahimi muss sie noch bestät
 - Der Restore-Test läuft in eine separate Datenbank `alpineservice_restore`, damit die richtige Datenbank nicht überschrieben wird.
 - Pull Requests werden mit "Create a merge commit" gemergt, damit jeder Commit mit Namen sichtbar bleibt.
 - Die Demo wird in der Präsentation als Video gezeigt, welches Lars am 12.12.2026 aufgenommen hat.
+- Das Image von postgres ist in der `compose.yaml` mit dem Digest festgelegt, da der Tag `17-alpine` während des Projekts auf ein anderes Image umgestellt wurde.
 - Die Abgabe erfolgt als öffentliches GitHub-Repo. Das Repo wird erst am 15.12. öffentlich.
